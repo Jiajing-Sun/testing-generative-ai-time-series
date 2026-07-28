@@ -1,0 +1,7 @@
+"sample","model","horizon","observed_blocks","generated_paths","anchors_per_path","generated_blocks","anchor_rule","sigma_squared","sigma_source","mmd","mmd_squared"
+"CORE","VAR_RB",5,466,99,5,495,"caller_supplied",92.7153208061681,"caller_supplied",0.14084039286862,0.0198360162633874
+"CORE","RF_AR",5,466,99,5,495,"caller_supplied",92.7153208061681,"caller_supplied",0.0487581070564712,0.00237735300373031
+"CORE","NNAR_RB",5,466,99,5,495,"caller_supplied",92.7153208061681,"caller_supplied",0.132333984910433,0.0175122835622748
+"TRANSPORT","VAR_RB",5,1583,99,5,495,"caller_supplied",92.7153208061681,"caller_supplied",0.0704068889014423,0.00495713000478003
+"TRANSPORT","RF_AR",5,1583,99,5,495,"caller_supplied",92.7153208061681,"caller_supplied",0.103815990773209,0.0107777599402229
+"TRANSPORT","NNAR_RB",5,1583,99,5,495,"caller_supplied",92.7153208061681,"caller_supplied",0.0699772920160065,0.00489682139789345

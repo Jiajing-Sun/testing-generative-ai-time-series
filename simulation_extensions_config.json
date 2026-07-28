@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0",
+  "study_id": "JTSA_MC_CALIBRATION_AND_POWER_SURFACE_EXTENSION",
+  "root_seed": 20260725,
+  "replications_per_cell": 2000,
+  "workers": 4,
+  "checkpoint_batch_size": 10,
+  "common_settings": {
+    "dimension": 1,
+    "maximum_horizon": 5,
+    "anchors_per_path": 5,
+    "bootstrap_draws": 999,
+    "observed_multiplier_bandwidth": 12,
+    "gaussian_kernel_sigma_squared": 10.696241254894243,
+    "alpha": 0.05
+  },
+  "canonical_inputs": {
+    "study_config": {
+      "file": "config.json",
+      "sha256": "ee7576a31e01dbed47f69f6872d4a4087c7b16d23715695c17d8931486726244"
+    },
+    "mmd_implementation": {
+      "file": "mmd_two_source.R",
+      "sha256": "f4ec17c1d5b477e39649b71f3f2a5c884befee8eff43f163419feac1a05a2fb9"
+    },
+    "simulation_replications": {
+      "file": "results/monte_carlo/simulation_replications.csv",
+      "sha256": "fdb6069fcc8c94625566b58b3cd06621d87c29551ee4541db61945680d17be17"
+    }
+  },
+  "n2_calibration": {
+    "design_id": "N2",
+    "seed_design_id": "N2",
+    "observed": "iid N(0,1)",
+    "generated": "(eta_t + 0.5 eta_{t-6}) / sqrt(1.25)",
+    "sample_size_cells": [
+      {
+        "Te": 250,
+        "n": 245,
+        "generated_paths": 49,
+        "generated_blocks": 245
+      },
+      {
+        "Te": 500,
+        "n": 495,
+        "generated_paths": 99,
+        "generated_blocks": 495
+      },
+      {
+        "Te": 1000,
+        "n": 995,
+        "generated_paths": 199,
+        "generated_blocks": 995
+      }
+    ],
+    "calibration_methods": [
+      "two_source",
+      "generator_only"
+    ],
+    "canonical_match_tolerance": 1e-12
+  },
+  "power_surface": {
+    "design_id": "AR1_POWER_SURFACE",
+    "seed_design_id": "A1",
+    "Te": 1000,
+    "n": 995,
+    "generated_paths": 199,
+    "generated_blocks": 995,
+    "observed_phi": 0.60,
+    "generated_phi": [
+      0.00,
+      0.35,
+      0.50
+    ],
+    "canonical_anchor_generated_phi": 0.35,
+    "canonical_match_tolerance": 1e-12,
+    "common_random_numbers": [
+      "observed_standard_normal_draws",
+      "generated_standard_normal_draws",
+      "generated_block_anchors",
+      "observed_multiplier_draws",
+      "generated_multiplier_draws"
+    ]
+  },
+  "outputs": {
+    "n2_replications": "n2_calibration_replications.csv",
+    "n2_summary": "n2_calibration_summary.csv",
+    "power_replications": "power_surface_replications.csv",
+    "power_summary": "power_surface_summary.csv",
+    "registry": "simulation_extensions_registry.json",
+    "n2_latex_fragment": "generated_n2_calibration_extension_rows.tex",
+    "power_latex_fragment": "generated_power_surface_extension_rows.tex",
+    "latex_registry": "simulation_extension_latex_registry.json"
+  }
+}

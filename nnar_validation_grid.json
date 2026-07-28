@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "study_id": "JTSA_NNAR_VALIDATION_SELECTION",
+  "root_seed": 20260725,
+  "series": ["AUD", "CAD", "JPY", "GBP", "CHF", "SEK"],
+  "data_isolation": {
+    "rule": "Fit on the 1990-2012 training split and select on the 2013-2017 validation split only.",
+    "evaluation_data_prohibited": true,
+    "permitted_inputs": [
+      "data/processed/training_returns_scaled.csv",
+      "data/processed/validation_returns_scaled.csv"
+    ]
+  },
+  "inputs": {
+    "training": {
+      "path": "data/processed/training_returns_scaled.csv",
+      "sha256": "8263660a7f49552ef416e862728d123738c12a3cc2774aaf0cb4523c556f00a0",
+      "role": "training",
+      "rows": 5784,
+      "first_date": "1990-01-03",
+      "last_date": "2012-12-31"
+    },
+    "validation": {
+      "path": "data/processed/validation_returns_scaled.csv",
+      "sha256": "d7e97385f37ed7508a23622eceec44a33d0055ad3838c9204c2fd6f4c2885ebc",
+      "role": "validation",
+      "rows": 1191,
+      "first_date": "2013-04-01",
+      "last_date": "2017-12-29"
+    }
+  },
+  "candidate_grid": {
+    "lag_lengths": [1, 5, 10],
+    "hidden_units": [4, 8, 16],
+    "weight_decay": [0.001, 0.01, 0.1],
+    "max_iterations": 1000,
+    "relative_tolerance": 1e-7,
+    "initial_weight_range": 0.05
+  },
+  "validation_score": {
+    "maximum_horizon": 5,
+    "kernel": "Gaussian",
+    "kernel_bandwidth_rule": "Median pairwise distance among 512 equally spaced P=5 training blocks",
+    "training_bandwidth_blocks": 512,
+    "deterministic_banks": 5,
+    "generated_paths": 99,
+    "anchors_per_path": 5,
+    "generated_blocks": 495,
+    "burn_in": 1000,
+    "failure_absolute_scaled_value": 50,
+    "score": "Biased empirical Gaussian-kernel MMD between all validation blocks and generated validation-length blocks",
+    "common_random_numbers": "Within each bank, candidate-independent uniforms determine initial histories and joint residual-vector resampling and all candidates use the same anchor matrix. Bank namespaces are disjoint."
+  },
+  "selection_rule": {
+    "primary": "For each eligible candidate, compute the mean and standard error of biased validation MMD squared across five deterministic banks.",
+    "one_standard_error_threshold": "Minimum candidate mean MMD squared plus the standard error of that minimum-mean candidate.",
+    "eligible_set": "All converged, valid candidates whose mean MMD squared is at or below the one-standard-error threshold.",
+    "tie_break_1": "Smallest number of fitted weights",
+    "tie_break_2": "Larger weight decay",
+    "tie_break_3": "Shorter lag length",
+    "tie_break_4": "Fewer hidden units",
+    "tie_break_5": "Lexicographically smallest candidate_id",
+    "evaluation_period_used": false
+  }
+}

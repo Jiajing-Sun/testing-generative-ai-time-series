@@ -1,0 +1,8 @@
+"family","definition","inferential"
+"marginal_distribution","Per-currency two-sample Kolmogorov--Smirnov distance between the observed empirical CDF and the equally weighted pool of all generated path values; summary is the mean across currencies.",FALSE
+"return_acf","Difference between each observed return ACF and the mean pathwise generated ACF at lags 1, 2, 3, 4, 5; summary is the root mean squared difference over currencies and lags.",FALSE
+"squared_return_acf","Difference between each observed squared-return ACF and the mean pathwise generated squared-return ACF at lags 1, 2, 3, 4, 5; summary is the root mean squared difference over currencies and lags.",FALSE
+"cross_currency_correlation","Difference between the observed Pearson correlation and the mean pathwise generated Pearson correlation; summary is the root mean squared difference over the 15 unique series pairs.",FALSE
+"lower_tail_coexceedance","Pairwise probability that both returns lie below their own source-specific inverse-empirical-CDF 5% marginal quantiles; summary is the root mean squared difference over the 15 unique series pairs.",FALSE
+"volatility_state_duration","For each currency, form a trailing 20-observation root-mean-square return and mark values above that source's pooled inverse-empirical-CDF 80% percentile; compare mean consecutive high-volatility run length in common-observation periods and average its absolute error across currencies.",FALSE
+"finite_horizon_distribution","Biased empirical Gaussian-kernel MMD between all observed P=5 blocks and equal numbers of deterministic or caller-supplied anchors per generated path.",FALSE

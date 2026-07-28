@@ -1,0 +1,4 @@
+"study_id","experiment","interpretation","Te","n","generated_paths","generated_blocks","observed_phi","generated_phi","absolute_persistence_gap","attempts","valid","abstentions","rejections","rejection_frequency","monte_carlo_standard_error","wilson_lower","wilson_upper","total_worker_seconds"
+"JTSA_MC_CALIBRATION_AND_POWER_SURFACE_EXTENSION","AR1_POWER_SURFACE","power",1000,995,199,995,0.6,0,0.6,2000,2000,0,2000,1,0,0.998082952718747,1,4691.18999999996
+"JTSA_MC_CALIBRATION_AND_POWER_SURFACE_EXTENSION","AR1_POWER_SURFACE","power",1000,995,199,995,0.6,0.35,0.25,2000,2000,0,417,0.2085,0.00908371482379318,0.191263362602218,0.226854275962752,4719.43500000001
+"JTSA_MC_CALIBRATION_AND_POWER_SURFACE_EXTENSION","AR1_POWER_SURFACE","power",1000,995,199,995,0.6,0.5,0.1,2000,2000,0,122,0.061,0.00535158854920667,0.0513289811081226,0.0723541864048174,4723.73099999999

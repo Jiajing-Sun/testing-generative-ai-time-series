@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "study_id": "JTSA_GENERATOR_TEST_STUDY",
+  "root_seed": 20260725,
+  "monte_carlo": {
+    "study_id": "JTSA_MC_EXPANDED_FINAL",
+    "replications_per_cell": 2000,
+    "workers": 4,
+    "dimension": 1,
+    "maximum_horizon": 5,
+    "anchors_per_path": 5,
+    "sample_size_cells": [
+      {
+        "Te": 250,
+        "n": 245,
+        "generated_paths": 49,
+        "generated_blocks": 245
+      },
+      {
+        "Te": 500,
+        "n": 495,
+        "generated_paths": 99,
+        "generated_blocks": 495
+      },
+      {
+        "Te": 1000,
+        "n": 995,
+        "generated_paths": 199,
+        "generated_blocks": 995
+      }
+    ],
+    "bootstrap_draws": 999,
+    "alpha": 0.05,
+    "gaussian_kernel_sigma_squared": 10.696241254894243,
+    "observed_multiplier_bandwidth": 12,
+    "null": {
+      "id": "N2",
+      "observed": "iid N(0,1)",
+      "generated": "(eta_t + 0.5 eta_{t-6}) / sqrt(1.25)"
+    },
+    "alternative": {
+      "id": "A1",
+      "observed": "stationary Gaussian AR(1), phi=0.60, variance=1",
+      "generated": "stationary Gaussian AR(1), phi=0.35, variance=1"
+    }
+  },
+  "fx": {
+    "retrieval_id": "20260718T085210Z",
+    "series": ["AUD", "CAD", "JPY", "GBP", "CHF", "SEK"],
+    "training_rows": 5784,
+    "core_rows": 471,
+    "transport_rows": 1588,
+    "maximum_horizon": 5,
+    "core_observed_blocks": 466,
+    "transport_observed_blocks": 1583,
+    "generated_paths": 99,
+    "anchors_per_path": 5,
+    "generated_blocks": 495,
+    "burn_in": 1000,
+    "bootstrap_draws": 999,
+    "alpha": 0.05,
+    "observed_multiplier_bandwidth": 12,
+    "training_bandwidth_blocks": 512,
+    "failure_absolute_scaled_value": 50,
+    "models": ["VAR_RB", "RF_AR", "NNAR_RB"],
+    "nnar_hidden_units": 8,
+    "nnar_weight_decay": 0.1,
+    "nnar_max_iterations": 1000,
+    "nnar_relative_tolerance": 1e-7
+  }
+}
