@@ -24,7 +24,7 @@
       "sha256": "f4ec17c1d5b477e39649b71f3f2a5c884befee8eff43f163419feac1a05a2fb9"
     },
     "simulation_replications": {
-      "file": "results/monte_carlo/simulation_replications.csv",
+      "file": "results/simulation_replications.csv",
       "sha256": "fdb6069fcc8c94625566b58b3cd06621d87c29551ee4541db61945680d17be17"
     }
   },

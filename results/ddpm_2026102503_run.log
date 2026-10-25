@@ -1,0 +1,34 @@
+Start seed 2026102503: 48838 parameters; 8000 steps; 1 CPU threads.
+seed=2026102503 step=250 train=0.696732 validation=0.733257 best_step=250 elapsed=46.0s
+seed=2026102503 step=500 train=0.518100 validation=0.585141 best_step=500 elapsed=92.8s
+seed=2026102503 step=750 train=0.492852 validation=0.551721 best_step=750 elapsed=145.8s
+seed=2026102503 step=1000 train=0.477681 validation=0.543173 best_step=1000 elapsed=196.1s
+seed=2026102503 step=1250 train=0.482534 validation=0.539940 best_step=1250 elapsed=248.8s
+seed=2026102503 step=1500 train=0.489922 validation=0.538496 best_step=1500 elapsed=304.8s
+seed=2026102503 step=1750 train=0.480505 validation=0.537649 best_step=1750 elapsed=361.2s
+seed=2026102503 step=2000 train=0.487231 validation=0.537352 best_step=2000 elapsed=415.9s
+seed=2026102503 step=2250 train=0.479127 validation=0.537441 best_step=2000 elapsed=471.2s
+seed=2026102503 step=2500 train=0.472330 validation=0.537559 best_step=2000 elapsed=529.5s
+seed=2026102503 step=2750 train=0.469694 validation=0.537887 best_step=2000 elapsed=593.1s
+seed=2026102503 step=3000 train=0.471354 validation=0.538535 best_step=2000 elapsed=655.1s
+seed=2026102503 step=3250 train=0.462810 validation=0.539529 best_step=2000 elapsed=720.1s
+seed=2026102503 step=3500 train=0.458989 validation=0.540840 best_step=2000 elapsed=788.1s
+seed=2026102503 step=3750 train=0.477851 validation=0.542446 best_step=2000 elapsed=859.0s
+seed=2026102503 step=4000 train=0.468145 validation=0.544295 best_step=2000 elapsed=924.2s
+seed=2026102503 step=4250 train=0.463149 validation=0.546424 best_step=2000 elapsed=991.7s
+seed=2026102503 step=4500 train=0.467017 validation=0.548854 best_step=2000 elapsed=1053.9s
+seed=2026102503 step=4750 train=0.462177 validation=0.551058 best_step=2000 elapsed=1109.6s
+seed=2026102503 step=5000 train=0.461303 validation=0.553096 best_step=2000 elapsed=1169.2s
+seed=2026102503 step=5250 train=0.457010 validation=0.555913 best_step=2000 elapsed=1230.7s
+seed=2026102503 step=5500 train=0.461260 validation=0.558887 best_step=2000 elapsed=1289.6s
+seed=2026102503 step=5750 train=0.456990 validation=0.561628 best_step=2000 elapsed=1346.4s
+seed=2026102503 step=6000 train=0.449738 validation=0.564693 best_step=2000 elapsed=1404.1s
+seed=2026102503 step=6250 train=0.451354 validation=0.567949 best_step=2000 elapsed=1474.2s
+seed=2026102503 step=6500 train=0.458087 validation=0.571279 best_step=2000 elapsed=1540.0s
+seed=2026102503 step=6750 train=0.439840 validation=0.574548 best_step=2000 elapsed=1603.9s
+seed=2026102503 step=7000 train=0.448643 validation=0.577550 best_step=2000 elapsed=1670.1s
+seed=2026102503 step=7250 train=0.440990 validation=0.581460 best_step=2000 elapsed=1754.0s
+seed=2026102503 step=7500 train=0.450853 validation=0.584212 best_step=2000 elapsed=1815.4s
+seed=2026102503 step=7750 train=0.451527 validation=0.587574 best_step=2000 elapsed=1869.1s
+seed=2026102503 step=8000 train=0.449949 validation=0.590826 best_step=2000 elapsed=1932.7s
+Training complete.

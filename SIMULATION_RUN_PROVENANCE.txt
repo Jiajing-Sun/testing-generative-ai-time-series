@@ -1,0 +1,81 @@
+Completed simulation evidence and execution provenance
+
+Scientific records
+The original frozen protocol produced 51 settings and 102,000 test records.
+Its registry records all 2,700 checkpoint batches complete at
+2026-10-25T15:20:15+0800, with 2,957.56 seconds of elapsed time. The matching
+nonlinear-null amendment separately produced eight settings and 16,000 test
+records, completing at 2026-10-25T15:00:30+0800 in 498.441 seconds. The two
+runs overlapped. Combined reporting contains 59 settings, each with all 2,000
+replications, B=999 bootstrap draws, and no failed test records.
+
+The eight-cell amendment followed inspection of the initial sensitivity
+summaries. It was not part of the original 51-cell prespecified grid. Both
+configurations, both raw files, both run registries, and both logs are retained.
+No original data, baseline, alternative, or test setting was replaced.
+
+Original raw SHA-256:
+edcd8fbcb0786c5fc90007b6ba1e99e8f93bc324ff10ead3add5563ac4619965
+Amendment raw SHA-256:
+fd7f212d09dd91df51f7be6d2b2a922be1d4ee2fff0350f1b84b7cf04f2d8ee1
+Original configuration SHA-256:
+01bcc9cbe052d917e9205575f6566013cf48859ca58748407b63406106466ec8
+Amendment configuration SHA-256:
+cb70ab3a535d19a186ab179b837121854fa464a580f80323127086641793357a
+Numerical helper SHA-256, common to all saved test records:
+e812eecf4ac21c1350abfd1255a13ecb59337a99fb08e3d42f7f4f2b0838542d
+
+Post-completion process error
+The original run log first records all 2,700 batches and the message
+"All frozen-design simulations completed." It then records:
+  Error: unexpected ')' in "le)"
+  Execution halted
+The process therefore exited with status 1 even though all scientific rows
+and the complete registry had already been written. The original log is
+retained verbatim; this process-level error is not counted as a failed test.
+
+The launcher source was edited while that long-running process was active,
+to add amendment/resume handling and correct registry field names. A stale
+Rscript source-reading offset after these in-place edits is a plausible
+explanation for the trailing parse error, but its exact cause has not been
+established. The current launcher parses successfully. The frozen numerical
+helper and original configuration were not changed. No computation is treated
+as successful merely on the basis of the completion message: the saved records
+are separately checked for complete expected settings, unique replication
+indices, finite outputs, correct p-values/rejection decisions, and matching
+configuration/helper hashes. Representative formal records are regenerated
+from their original seeds to check their data hashes and numerical results.
+See results/revision_simulation_validation.txt and
+results/revision_summary_run.log for the independent validation output.
+Both the final summarizer and the completed validation script exited with
+status 0. All five formal replay checks passed, including the amendment.
+The integrated flat-repository summarizer and validator also exited with
+status 0. A clean rerun of the final launcher against the completed original
+grid exited with status 0, launched no simulations, and left both the raw CSV
+and original runtime registry byte-for-byte unchanged.
+
+Registry labels and seed audit
+The original registry has numerical JSON keys 2 through 8 for phase,
+configuration hash, helper hash, backend, workers, replications, and start
+time. The summarizer maps these labels in memory only, preserving the original
+registry. The combined registry includes the explicitly named metadata.
+
+The inherited 28-bit seed-label function produced five repeated component-seed
+pairs across four main cells, with no within-replication component collisions.
+Complete replicate banks remain distinct. The original seeds and all results
+are retained. The full label audit and its conservative Monte Carlo uncertainty
+bound are in results/revision_seed_audit.csv and results/revision_seed_audit.txt.
+
+Reproducible commands
+From this repository directory, set JTSA_REVISION_OUTPUT to a new directory
+to reproduce the full study without overwriting the supplied evidence:
+  JTSA_REVISION_OUTPUT=reproduced_results Rscript run_revision_simulations.R
+  JTSA_REVISION_OUTPUT=reproduced_results JTSA_REVISION_CONFIG=revision_sensitivity_amendment.json Rscript run_revision_simulations.R
+  JTSA_REVISION_OUTPUT=reproduced_results Rscript summarize_revision_simulations.R
+  JTSA_REVISION_OUTPUT=reproduced_results Rscript validate_revision_simulations.R
+
+To rebuild tables or check the supplied evidence, use JTSA_REVISION_OUTPUT=results
+with the last two commands. The current launcher preserves completed raw files
+and registry runtime metadata when rerun against a complete output directory.
+JTSA_USE_ACCELERATE=0 selects the portable base-R matrix-product backend in a
+fresh R process; the mathematical statistic and bootstrap remain unchanged.

@@ -1,0 +1,64 @@
+{
+  "status": "PASS",
+  "model": "TCN_DDPM_seed2",
+  "training_seed": 2026102502,
+  "primary": false,
+  "sampling_seed": 206116383,
+  "sampling_batch_size": 11,
+  "configuration_sha256": "b24274bab949de0349369457d09f38e2a3f8b741b9937f1b56d52547baec9993",
+  "model_code_sha256": "f6b6b1ddc265f211ef3a7a88f77af51d9f6718eed5b58efb8b728d596c1f0134",
+  "test_code_sha256": "f4ec17c1d5b477e39649b71f3f2a5c884befee8eff43f163419feac1a05a2fb9",
+  "diagnostic_code_sha256": "56a8dccb36ce89ddd2cdb690d59bd6baa1f541c26af096a15f9e4edcca39ab58",
+  "checkpoint_sha256": "658d66306fd4132214012f67a53b9b55ab27860de774c291f97b454763639391",
+  "evaluation_sha256": "3af460a7ff8034edcfc90eda7893b02ed64bfbb9a6aa97d2221cb072b1010668",
+  "scaler_sha256": "3d05730a0ae12adffd3e7a21aa51615b469a0c13d3246239e5afb957d9ab53c1",
+  "paths_sha256": "cebed8afb5d15ae7efe005fafe02705a7f0a659812db571e8cd9035147dcdbeb",
+  "anchors_sha256": "972d188364be489d79244359c564aa64f3dc8b98020903dcae777ee7071bb03d",
+  "results_sha256": "dc3df43227e1c1ed90d46e18a4f1f4503d8416596ee7919c7a567f93b907d21e",
+  "sigma_squared": 92.715320806168094,
+  "paths": 99,
+  "path_length": 471,
+  "anchors_per_path": 5,
+  "maximum_horizon": 5,
+  "bootstrap_draws": 999,
+  "primary_family_size": 4,
+  "generation": "Full 471-row joint ancestral DDPM draw from independent Gaussian noise; posterior variance; predicted clean values clipped coordinatewise to training minima and maxima",
+  "conditional_on_fitted_state": true,
+  "additional_training_seeds_are_descriptive": true,
+  "reused_common_fresh_noise_for_training_seed_comparison": true,
+  "concatenated_generated_windows": false,
+  "maximum_absolute_generated_value": 14.855901718139648,
+  "training_boundary_hit_fractions": {
+    "AUD": {
+      "lower": 4.2891762636985565e-05,
+      "upper": 8.5783525273971131e-05
+    },
+    "CAD": {
+      "lower": 0.00017156705054794226,
+      "upper": 0.00017156705054794226
+    },
+    "JPY": {
+      "lower": 0.00066482232087327633,
+      "upper": 0.001286752879109567
+    },
+    "GBP": {
+      "lower": 0.00030024233845889897,
+      "upper": 0.00023590469450342062
+    },
+    "CHF": {
+      "lower": 0,
+      "upper": 0.00051470115164382684
+    },
+    "SEK": {
+      "lower": 0.00010722940659246392,
+      "upper": 0.0016727787428424371
+    }
+  },
+  "boundary_hit_tolerance": "1e-5 times max(1, abs(training lower), abs(training upper)) for each coordinate",
+  "runtime": {
+    "R": "R version 4.5.1 (2025-06-13)",
+    "torch": "0.17.0",
+    "device": "CPU",
+    "threads": 3
+  }
+}

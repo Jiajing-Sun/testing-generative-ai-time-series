@@ -1,0 +1,87 @@
+# Diffusion extension for the JTSA revision
+
+This extension adds a learned generative diffusion model to the primary
+six-currency experiment. All model, training, sampling and evaluation code is R.
+The R `torch` package calls its native LibTorch backend; no Python installation
+or Python training program is used.
+
+## Model and inferential role
+
+`TCN_DDPM` is a temporal-convolution denoising diffusion probabilistic model. It
+uses the noise-prediction objective and ancestral reverse kernel of Ho, Jain
+and Abbeel (2020), with the cosine variance schedule of Nichol and Dhariwal
+(2021). It is a compact convolutional adaptation, not a replication of
+Diffusion-TS or a claim about that named model's performance.
+
+The denoiser has 32 channels and five residual blocks with dilation factors
+1, 2, 4, 8 and 16. Each block has two width-three convolutions, group
+normalization and SiLU activation. A 32-dimensional sinusoidal diffusion-step
+embedding passes through a two-layer MLP and enters each residual block.
+Group normalization is within a path, never across generated paths.
+
+The model is trained on uniformly sampled complete 471-observation windows from the
+training period. It generates a complete 471-by-6 array through 100 reverse
+diffusion steps from fresh independent Gaussian noise. Generated short windows
+are never concatenated. No observed evaluation values initialize generation.
+The clean-state prediction in each reverse step is clipped coordinatewise to
+the training minima and maxima; these constants are part of the frozen fitted
+generator. The final path requires no burn-in because it is a joint draw.
+
+Training has a fixed 8,000-update budget, AdamW learning rate 0.0002, weight
+decay 0.0001, batches of 16 paths and gradient-norm clipping at one. An
+exponential moving average with decay 0.995 supplies candidate checkpoints.
+The checkpoint with the lowest noise-prediction MSE on a fixed validation
+noising bank is selected every 250 updates. Training uses only training
+values; checkpoint selection uses only validation values. All settings and
+three training seeds are declared in `ddpm_config.json` before evaluation.
+
+The first training seed, 2026102501, is the primary fourth generator. Its test
+uses the same primary sample, training-derived kernel scale, five random
+anchors per generated path, 99 paths, maximum horizon five, 999 bootstrap
+draws and observed-multiplier bandwidth 12 as the existing models. The primary
+family therefore contains four fitted generators. The other two training
+seeds give descriptive checks of fitted-state variation; their results are
+not pooled as a training-average test and do not select the reported model.
+
+## Run
+
+Install `torch`, `jsonlite` and `digest` in R. The native torch libraries are
+installed by `torch::install_torch()` if the package does not already include
+them. The current results use R 4.5.1 and torch 0.17.0 on an Apple Silicon CPU,
+with three CPU threads for the primary fit and one thread per additional fit.
+The `JTSA_DDPM_THREADS` environment variable changes the computational thread
+allocation, which is recorded separately for every fit. The experiment does
+not require a GPU.
+
+All scripts and configurations are in the repository root; input files are in
+`data/`. New training outputs go to `reproduced_results/`, or the directory
+specified by `JTSA_DDPM_OUTPUT_DIR`. Evaluation reads supplied checkpoints from
+`results/` by default; use `JTSA_DDPM_FIT_DIR` to evaluate newly trained fits.
+
+```sh
+Rscript train_ddpm.R 2026102501
+JTSA_DDPM_THREADS=1 Rscript train_ddpm.R 2026102502
+JTSA_DDPM_THREADS=1 Rscript train_ddpm.R 2026102503
+JTSA_DDPM_FIT_DIR=reproduced_results Rscript evaluate_ddpm.R
+```
+
+Existing finalized result files are not silently overwritten. For a fresh
+replication use a fresh `JTSA_DDPM_OUTPUT_DIR` and point `JTSA_DDPM_FIT_DIR`
+to the matching checkpoint directory.
+Training and evaluation records include SHA-256 input/checkpoint hashes, seeds,
+configuration, package versions and the exact selection rule. Saved path banks
+permit checking the reported tests without retraining. Intermediate smoke-run
+files are development artifacts and are not study results.
+
+## Primary references
+
+- Ho, J., Jain, A. and Abbeel, P. (2020). Denoising Diffusion Probabilistic Models.
+  Advances in Neural Information Processing Systems 33, 6840–6851.
+  https://arxiv.org/abs/2006.11239
+- Nichol, A. Q. and Dhariwal, P. (2021). Improved Denoising Diffusion Probabilistic
+  Models. Proceedings of Machine Learning Research 139, 8162–8171.
+  https://proceedings.mlr.press/v139/nichol21a.html
+
+The original DDPM reverse-kernel implementation was consulted to verify the
+coefficient formulas:
+https://github.com/hojonathanho/diffusion/blob/master/diffusion_tf/diffusion_utils.py

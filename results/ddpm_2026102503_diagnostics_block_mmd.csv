@@ -1,0 +1,2 @@
+"sample","model","horizon","observed_blocks","generated_paths","anchors_per_path","generated_blocks","anchor_rule","sigma_squared","sigma_source","mmd","mmd_squared"
+"CORE","TCN_DDPM_seed3",5,466,99,5,495,"caller_supplied",92.7153208061681,"caller_supplied",0.466489281827311,0.21761225005976

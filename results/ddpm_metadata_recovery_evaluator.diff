@@ -1,0 +1,51 @@
+--- evaluate_ddpm_before_metadata_recovery.R	2026-10-25 15:27:19
++++ evaluate_ddpm.R	2026-10-25 15:27:19
+@@ -39,7 +39,7 @@
+ training_records <- lapply(training_seeds, function(seed) {
+   prefix <- paste0("ddpm_", seed)
+   registry <- jsonlite::read_json(paste0(prefix, "_training_registry.json"), simplifyVector = TRUE)
+-  stopifnot(identical(registry$status, "PASS"),
++  stopifnot(registry$status %in% c("PASS", "RECOVERED_METADATA_PASS"),
+             identical(registry$configuration_sha256, configuration_hash),
+             identical(registry$model_code_sha256,
+               digest::digest(file = "ddpm_model.R", algo = "sha256")),
+@@ -50,6 +50,19 @@
+             identical(registry$isolation_audit$evaluation_period_read, FALSE),
+             identical(registry$checkpoint_sha256,
+               digest::digest(file = paste0(prefix, "_checkpoint.pt"), algo = "sha256")))
++  if (identical(registry$status, "RECOVERED_METADATA_PASS")) {
++    # A recovered record is admissible only with its explicit failed-process
++    # provenance and independent validation of the unchanged selected weights.
++    stopifnot(isTRUE(registry$metadata_recovered),
++              registry$original_training_process_exit_code == 1L,
++              isTRUE(registry$recovery$validation_loss_agrees),
++              registry$recovery$verified_training_updates == config$maximum_training_steps,
++              registry$recovery$verified_validation_evaluations ==
++                config$maximum_training_steps / config$validation_interval,
++              registry$recovery$validation_loss_absolute_difference < 1e-10,
++              identical(registry$recovery_record_sha256,
++                digest::digest(file = registry$recovery_record_file, algo = "sha256")))
++  }
+   registry
+ })
+ 
+@@ -161,6 +174,8 @@
+     test_code_sha256 = digest::digest(file = file.path(code_directory, "mmd_two_source.R"), algo = "sha256"),
+     diagnostic_code_sha256 = digest::digest(file = file.path(code_directory, "economic_diagnostics.R"), algo = "sha256"),
+     checkpoint_sha256 = training_records[[index]]$checkpoint_sha256,
++    training_registry_status = training_records[[index]]$status,
++    training_metadata_recovered = isTRUE(training_records[[index]]$metadata_recovered),
+     evaluation_sha256 = digest::digest(file = core_path, algo = "sha256"),
+     scaler_sha256 = digest::digest(file = scaler_path, algo = "sha256"),
+     paths_sha256 = digest::digest(file = paste0(prefix, "_paths.rds"), algo = "sha256"),
+@@ -204,7 +219,9 @@
+     data.frame(training_seed = x$training_seed, primary = x$primary,
+                 parameter_count = x$parameter_count, training_updates = x$executed_steps,
+                 selected_step = x$selected_step, validation_noise_mse = x$selected_validation_noise_mse,
+-                cpu_threads = x$runtime$threads, elapsed_seconds = x$elapsed_seconds)
++                cpu_threads = x$runtime$threads, elapsed_seconds = x$elapsed_seconds,
++                training_registry_status = x$status,
++                training_metadata_recovered = isTRUE(x$metadata_recovered))
+   }))
+   write.csv(fit_table, "ddpm_all_fit_summary.csv", row.names = FALSE)
+ }

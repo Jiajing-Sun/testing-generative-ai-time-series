@@ -1,0 +1,96 @@
+{
+  "status": "PASS",
+  "tensor_layout_maximum_roundtrip_error": 4.5938736903394783e-07,
+  "channel_order": ["AUD", "CAD", "JPY", "GBP", "CHF", "SEK"],
+  "training_mean": [-0.04134526972581172, 0.0077515218896141201, 0.01628449469321484, -0.025646215677080808, 0.015387471144227326, -0.015144994259121356],
+  "training_sd": [1.3588689775358771, 1.4535569234077079, 1.2411095393580507, 1.2613867284212166, 1.1852169748431876, 1.2151204510891038],
+  "observed_mean": [-0.10618949893485852, -0.01553208654492093, -0.019422941508547467, -0.060757753780891786, -0.0089625796585530871, -0.065296641107626299],
+  "observed_sd": [0.82721010938586503, 1.057038208648456, 0.62633022629583601, 1.0491485407453518, 0.53844224342297498, 0.79693278245855381],
+  "fits": [
+    {
+      "training_seed": 2026102501,
+      "status": "PASS",
+      "paths": [99, 471, 6],
+      "generated_mean": {
+        "AUD": 0.24183365493779999,
+        "CAD": -0.27258696941149851,
+        "JPY": 0.44611788829489363,
+        "GBP": -0.79133078319917294,
+        "CHF": -0.1965404527655924,
+        "SEK": -0.063811985248753061
+      },
+      "generated_sd": {
+        "AUD": 2.4723768745722361,
+        "CAD": 2.9755580311479619,
+        "JPY": 2.2908785907714142,
+        "GBP": 2.7228169585413315,
+        "CHF": 1.7286937451336377,
+        "SEK": 2.3834547930865826
+      },
+      "observed_mean_maximum_absolute_error": 4.8572257327350599e-16,
+      "observed_sd_maximum_absolute_error": 3.9968028886505635e-15,
+      "generated_mean_maximum_absolute_error": 4.9960036108132044e-16,
+      "generated_sd_maximum_absolute_error": 3.9968028886505635e-15,
+      "generated_values_and_moments_finite": true,
+      "artifact_hashes_match": true,
+      "training_registry_status": "RECOVERED_METADATA_PASS"
+    },
+    {
+      "training_seed": 2026102502,
+      "status": "PASS",
+      "paths": [99, 471, 6],
+      "generated_mean": {
+        "AUD": -0.15715702608382298,
+        "CAD": 0.64189645960796216,
+        "JPY": 0.8071996254940238,
+        "GBP": 0.19389366403352212,
+        "CHF": -0.038053280487371673,
+        "SEK": -0.34440911665147195
+      },
+      "generated_sd": {
+        "AUD": 2.6667740858404776,
+        "CAD": 2.9313585554424653,
+        "JPY": 2.7506206254122807,
+        "GBP": 2.4147996203041178,
+        "CHF": 1.9816637637326844,
+        "SEK": 2.3861039310894676
+      },
+      "observed_mean_maximum_absolute_error": 4.8572257327350599e-16,
+      "observed_sd_maximum_absolute_error": 3.9968028886505635e-15,
+      "generated_mean_maximum_absolute_error": 2.2204460492503131e-16,
+      "generated_sd_maximum_absolute_error": 4.8849813083506888e-15,
+      "generated_values_and_moments_finite": true,
+      "artifact_hashes_match": true,
+      "training_registry_status": "PASS"
+    },
+    {
+      "training_seed": 2026102503,
+      "status": "PASS",
+      "paths": [99, 471, 6],
+      "generated_mean": {
+        "AUD": -0.063415798422778086,
+        "CAD": 0.11930584924793927,
+        "JPY": 0.40440420214819289,
+        "GBP": -0.17345685279915013,
+        "CHF": -0.29619002612022755,
+        "SEK": -0.59797947996795953
+      },
+      "generated_sd": {
+        "AUD": 2.645179448012879,
+        "CAD": 2.8591986419646993,
+        "JPY": 2.1132320005695413,
+        "GBP": 1.8389324212206066,
+        "CHF": 1.7207341670174958,
+        "SEK": 2.250813470077865
+      },
+      "observed_mean_maximum_absolute_error": 4.8572257327350599e-16,
+      "observed_sd_maximum_absolute_error": 3.9968028886505635e-15,
+      "generated_mean_maximum_absolute_error": 4.4408920985006262e-16,
+      "generated_sd_maximum_absolute_error": 4.8849813083506888e-15,
+      "generated_values_and_moments_finite": true,
+      "artifact_hashes_match": true,
+      "training_registry_status": "PASS"
+    }
+  ],
+  "interpretation": "Observed values use the frozen training scaler. Generated outputs already use the training-scaled units and receive no inverse or second scaling. Tensor orientation, channel order, saved moments and checkpoint/path/result hashes agree for all three fits. Differences in dispersion are properties of these frozen generators, not a conversion mismatch."
+}

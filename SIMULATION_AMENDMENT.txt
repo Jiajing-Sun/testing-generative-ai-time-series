@@ -1,0 +1,29 @@
+Nonlinear-null sensitivity calibration amendment
+
+The original 51-cell design, its frozen configuration, raw results, and run
+registry are retained unchanged. After inspecting its completed Te=500
+sensitivity summaries, the authors added the matching nonlinear product null
+to the complete 3-by-3 kernel-scale/multiplier-bandwidth grid. This provides
+matched calibration for the scale sensitivity of the nonlinear alternative.
+It is an amendment, not part of the originally prespecified grid.
+
+The exact S3_PRODUCT null is Y_t=epsilon_t epsilon_(t-1) on both sides, with
+independent standard Gaussian innovations. All eight nonbaseline combinations
+of sigma/sigma0 in {.5,1,2} and b/b0 in {1,1.5,2} are included at Te=500,
+P=5, ell=5, M=99, B=999, and 2,000 replications. The original baseline cell
+is reused unchanged. No result-dependent settings are removed, no alternative
+is modified, and the default test remains unchanged.
+
+The JSON file revision_sensitivity_amendment.json records the actual freeze
+time, parent protocol hash, and exact configuration before these new runs.
+The original formal S3_PRODUCT seeds reproduce its existing data and anchors,
+so sensitivity comparisons use the same banks. Amended results have their own
+configuration hash and separate raw CSV and registry. Combined reporting has
+59 distinct settings and 118,000 tests: 27 main cells and 32 additional
+sensitivity cells. Both original and amendment provenance remain available.
+
+Run the amendment with:
+JTSA_REVISION_CONFIG=revision_sensitivity_amendment.json Rscript run_revision_simulations.R
+
+Then regenerate complete original-plus-amendment reporting with:
+Rscript summarize_revision_simulations.R

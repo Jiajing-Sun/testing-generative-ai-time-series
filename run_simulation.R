@@ -65,7 +65,7 @@ batch_size <- integer_scalar(
 )
 output_dir <- Sys.getenv(
   "JTSA_MC_OUTPUT_DIR",
-  unset = file.path(analysis_dir, "reproduced_results", "monte_carlo")
+  unset = file.path(analysis_dir, "reproduced_results")
 )
 workers <- min(workers, parallel::detectCores(logical = FALSE), replications)
 

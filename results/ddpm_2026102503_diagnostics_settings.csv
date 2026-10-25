@@ -1,0 +1,6 @@
+"P","acf_lags","tail_probability","tail_quantile_type","volatility_window","volatility_probability","volatility_quantile_type","anchors_per_path","anchor_rule","sigma_squared","sigma_source","descriptive_not_inferential"
+5,1,0.05,1,20,0.8,1,5,"caller_supplied",92.7153208061681,"caller_supplied",TRUE
+5,2,0.05,1,20,0.8,1,5,"caller_supplied",92.7153208061681,"caller_supplied",TRUE
+5,3,0.05,1,20,0.8,1,5,"caller_supplied",92.7153208061681,"caller_supplied",TRUE
+5,4,0.05,1,20,0.8,1,5,"caller_supplied",92.7153208061681,"caller_supplied",TRUE
+5,5,0.05,1,20,0.8,1,5,"caller_supplied",92.7153208061681,"caller_supplied",TRUE

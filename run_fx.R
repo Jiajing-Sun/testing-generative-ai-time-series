@@ -31,7 +31,7 @@ cfg <- config$fx
 ROOT_SEED <- as.integer(config$root_seed)
 series <- as.character(cfg$series)
 
-retrieval_dir <- file.path(project_root, "data", "processed")
+retrieval_dir <- file.path(project_root, "data")
 training_path <- file.path(retrieval_dir, "training_returns_scaled.csv")
 validation_path <- file.path(retrieval_dir, "validation_returns_scaled.csv")
 scaler_path <- file.path(retrieval_dir, "training_scaler.json")
@@ -40,7 +40,7 @@ transport_path <- file.path(retrieval_dir, "later_comparison_returns.csv")
 selection_dir <- Sys.getenv(
   "JTSA_NNAR_SELECTION_DIR",
   unset = file.path(
-    analysis_dir, "reproduced_results", "nnar_selection"
+    analysis_dir, "results"
   )
 )
 selection_grid_path <- file.path(analysis_dir, "nnar_validation_grid.json")
@@ -57,7 +57,7 @@ selection_checkpoint_path <- file.path(selection_dir, "selected_nnar_model.rds")
 
 output_dir <- Sys.getenv(
   "JTSA_FX_OUTPUT_DIR",
-  unset = file.path(analysis_dir, "reproduced_results", "fx")
+  unset = file.path(analysis_dir, "reproduced_results")
 )
 dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
 results_path <- file.path(output_dir, "fx_results.csv")

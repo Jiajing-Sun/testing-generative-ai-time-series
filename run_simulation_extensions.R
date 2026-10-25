@@ -2,10 +2,9 @@
 
 # Deterministic, restartable extensions to the canonical Monte Carlo study.
 #
-# This program writes only to results/simulation_extensions by default.  It
-# never edits results/monte_carlo.  The latter is a hash-locked reference used
-# for tolerance-tight checks of all N2 proposed-test results and the phi_g=0.35 power
-# surface anchor.
+# This program writes new outputs to reproduced_results by default. Supplied
+# simulation records in results are a hash-locked reference for tolerance-tight
+# checks of all N2 proposed-test results and the phi_g=0.35 power-surface anchor.
 
 options(stringsAsFactors = FALSE, warn = 1)
 Sys.setenv(
@@ -153,7 +152,7 @@ batch_size <- extension_integer_scalar(
 output_dir <- Sys.getenv(
   "JTSA_SIM_EXTENSION_OUTPUT_DIR",
   unset = file.path(
-    analysis_dir, "reproduced_results", "simulation_extensions"
+    analysis_dir, "reproduced_results"
   )
 )
 if (!nzchar(output_dir)) {

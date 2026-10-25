@@ -1,0 +1,12 @@
+                   study_id root_seed sample     sample_role inferential
+1 JTSA_GENERATOR_TEST_STUDY  20260725   CORE core_evaluation        TRUE
+  first_date  last_date observed_rows observed_blocks generated_blocks    model
+1 2018-04-02 2020-02-21           471             466              495 TCN_DDPM
+   status training_seed selected_training_step validation_noise_mse       mmd
+1 SUCCESS    2026102501                   2250            0.5353776 0.5222542
+  statistic p_value primary_family_adjusted_p primary_family_reject_0_05
+1  65.46837   0.001                     0.004                       TRUE
+  reject_0_05 permutation_mmd permutation_statistic permutation_p_value
+1        TRUE       0.5301836              67.47149               0.001
+  permutation_reject_0_05 elapsed_seconds error
+1                    TRUE        17.36247      

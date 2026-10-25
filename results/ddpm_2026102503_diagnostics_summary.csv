@@ -1,0 +1,8 @@
+"sample","model","family","primary_metric","aggregate_discrepancy","maximum_absolute_discrepancy","components","units"
+"CORE","TCN_DDPM_seed3","marginal_distribution","mean_KS_distance",0.270518346951468,0.33537069205859,6,"CDF_probability"
+"CORE","TCN_DDPM_seed3","return_acf","RMSE_selected_lags",0.056742821577749,0.131443550928364,30,"correlation"
+"CORE","TCN_DDPM_seed3","squared_return_acf","RMSE_selected_lags",0.0546775428458643,0.141529753752992,30,"correlation"
+"CORE","TCN_DDPM_seed3","cross_currency_correlation","RMSE_unique_pairs",0.153957525816099,0.282833638343159,15,"correlation"
+"CORE","TCN_DDPM_seed3","lower_tail_coexceedance","RMSE_unique_pairs",0.00624520118740503,0.0131463252482361,15,"probability"
+"CORE","TCN_DDPM_seed3","volatility_state_duration","mean_absolute_error",8.70309370281262,18.5801220905241,6,"common_observation_periods"
+"CORE","TCN_DDPM_seed3","finite_horizon_distribution","Gaussian_MMD_P5",0.466489281827311,NA,961,"kernel_distance"

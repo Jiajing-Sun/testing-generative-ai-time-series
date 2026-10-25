@@ -1,0 +1,21 @@
+$status
+[1] "PASS"
+
+$verified_training_updates
+[1] 8000
+
+$verified_validation_evaluations
+[1] 32
+
+$selected_step
+[1] 2250
+
+$independently_recomputed_validation_noise_mse
+[1] 0.5353776
+
+$validation_loss_absolute_difference
+[1] 0
+
+$checkpoint_sha256
+[1] "f38216a36dcfefb30871979953d904e21a9e51c0d208dc78cd0ce0737925d0a3"
+

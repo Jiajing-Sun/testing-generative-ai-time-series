@@ -1,0 +1,50 @@
+{
+  "study_id": "JTSA_REVISION_20261025",
+  "protocol_version": "1.0",
+  "protocol_frozen_at": "2026-10-25T14:30:57+08:00",
+  "root_seed": 20261025,
+  "replications_per_cell": 2000,
+  "workers": 4,
+  "checkpoint_replications_per_worker": 20,
+  "maximum_horizon": 5,
+  "anchors_per_path": 5,
+  "bootstrap_draws": 999,
+  "alpha": 0.05,
+  "sample_lengths": [
+    250,
+    500,
+    1000
+  ],
+  "designs": [
+    "S1_AR",
+    "S2_T5",
+    "S3_PRODUCT",
+    "S4_CROSS",
+    "A1_PRODUCT_HALF",
+    "A2_PRODUCT_FULL",
+    "A3_TAIL",
+    "A4_CROSS_WEAK",
+    "A5_CROSS_STRONG"
+  ],
+  "kernel_rule": "sigma0_squared = 2 * qchisq(0.5, d * (P + 1))",
+  "bandwidth_rule": "b0 = max(2 * (P + 1), floor(n^0.25))",
+  "sensitivity_sample_length": 500,
+  "sensitivity_designs": [
+    "S1_AR",
+    "S2_T5",
+    "A2_PRODUCT_FULL"
+  ],
+  "sigma_multipliers": [
+    0.5,
+    1,
+    2
+  ],
+  "bandwidth_multipliers": [
+    1,
+    1.5,
+    2
+  ],
+  "sensitivity_common_random_numbers": "Within each design, Te and replication, all kernel and bandwidth settings share data, anchors, and bootstrap component seed labels. Distinct bandwidths have differently sized Rademacher banks.",
+  "design_policy": "The full 27-cell main grid and the complete sensitivity grid are reported. Validation and timing use separate seeds. No result-dependent pruning, tuning, reruns or exclusions.",
+  "failure_policy": "Every attempted replicate is saved. Failures are reported and are never silently replaced. A code correction requires a new protocol version and a complete rerun of affected cells."
+}

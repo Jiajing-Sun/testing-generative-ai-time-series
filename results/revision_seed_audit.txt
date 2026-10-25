@@ -1,0 +1,20 @@
+Seed provenance audit for the frozen revised simulations
+
+The inherited seed function uses seven hexadecimal digits (28 bits). A complete
+within-cell audit, including equal seeds across different components, found
+five repeated-seed pairs across four cells. Four pairs repeat the same component;
+one pair links generated-path innovations to an observed-multiplier bank in
+another replication. The accompanying CSV gives every affected label.
+
+There are no within-replication component collisions. Every complete replicate
+bank remains distinct, and the formal seeds/results were not changed. The cell
+A1_PRODUCT_HALF at Te=250 has two pairs; the other affected cells have one.
+
+For R=2,000 and equal marginal rejection variance, bounding each pair covariance
+by that variance gives a maximal MC standard-error inflation factor
+sqrt(1+2*2/R) = sqrt(1.002), less than 0.10%. This is a conservative bound for
+the cell with two pairs, not an estimated distortion. Nominal Wilson intervals
+and MC standard errors are reported with this negligible finite-stream reuse
+identified in the reproducibility record. No repeated result is discarded.
+
+The portable audit is included in validate_revision_simulations.R.

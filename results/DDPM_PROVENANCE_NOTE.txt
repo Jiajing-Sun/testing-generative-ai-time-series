@@ -1,0 +1,53 @@
+PRIMARY DDPM TRAINING METADATA RECOVERY
+
+The prespecified primary fit (training seed 2026102501) executed all 8,000
+training updates and recorded all 32 scheduled validation evaluations. After
+the step-8000 CSV/log write, the R process failed while parsing its final
+training-registry expression. The execution tool returned exit code 1. Its
+original run log is preserved verbatim as ddpm_2026102501_run.log; its final
+lines contain the parse error and "Execution halted". The original process
+did not finish cleanly and did not write its training registry/session file.
+
+The script was edited during that running process to add an environment-based
+CPU-thread override for the two additional fits. This may have disturbed R's
+incremental parsing of the source file. That parser mechanism is a suspected
+explanation, not an independently established diagnosis. The scientific model,
+configuration, training loop, validation-selection rule and data were unchanged.
+The additional fits started after that script edit and both exited normally.
+No running source file was edited during recovery or subsequent evaluation.
+
+The independent recovery script recover_ddpm_primary_registry.R reads the
+unchanged checkpoint, completed CSV, original log and training/validation data.
+It verifies the exact scheduled sequence 250,500,...,8000, the cumulative
+validation minima and the earliest-minimum selection at step 2250. It loads
+the saved EMA weights, checks the 48,838 parameters and training bounds, then
+reconstructs the fixed bank of 128 validation windows and Gaussian noises.
+The independently recomputed validation loss is 0.53537759929895401, exactly
+equal to the checkpoint value (absolute difference zero). The checkpoint hash
+is unchanged before and after verification. Configuration, model and input
+hashes agree with the frozen files and the two clean additional-run registries.
+No training or checkpoint selection is repeated and no holdout observations
+are used by the recovery script.
+
+The recovered primary training registry is explicitly marked
+RECOVERED_METADATA_PASS and metadata_recovered=true. It retains exit code 1,
+the original failure, the recovery evidence and its audit record hash. Its
+elapsed_seconds value, 2655.600261926651, is the final recorded step-8000
+elapsed time, not an invented original-process completion time. The separately
+named recovery_session.txt describes the recovery environment, not a missing
+original session capture. No successful original exit or finish timestamp is
+invented. Detailed machine-readable evidence is in
+ddpm_2026102501_metadata_recovery.json and the recovered training registry.
+
+The evaluator accepts this explicit recovered state only when the independent
+validation checks, completed-step counts, audit hash and unchanged checkpoint,
+data, model and configuration hashes pass. The evaluator's scientific sampling,
+statistics, bootstrap and diagnostics were not changed. Primary evaluation then
+exited normally with code 0. Both additional evaluations had already exited
+normally and their paths/results were not regenerated. Their descriptive status
+and the prespecified primary seed are unchanged.
+
+The final fit-summary table exposes each training-registry status and whether
+metadata recovery occurred. ddpm_metadata_recovery_evaluator.diff records the
+small evaluator-gate/provenance changes. The recovered record, original log,
+recovery script and this note accompany the formal artifacts.

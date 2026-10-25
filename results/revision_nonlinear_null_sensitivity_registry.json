@@ -1,0 +1,15 @@
+{
+  "study_id": "JTSA_REVISION_NONLINEAR_NULL_SENSITIVITY_AMENDMENT",
+  "phase": "formal",
+  "config_sha256": "cb70ab3a535d19a186ab179b837121854fa464a580f80323127086641793357a",
+  "code_sha256": "e812eecf4ac21c1350abfd1255a13ecb59337a99fb08e3d42f7f4f2b0838542d",
+  "backend": "Apple Accelerate, double precision",
+  "workers": 2,
+  "replications": 2000,
+  "started": "2026-10-25T14:52:12+0800",
+  "status": "complete",
+  "batches_completed": 100,
+  "session": ["R version 4.5.1 (2025-06-13)", "Platform: aarch64-apple-darwin20", "Running under: macOS 27.0.1", "", "Matrix products: default", "BLAS:   /Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/lib/libRblas.0.dylib ", "LAPACK: /Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1", "", "locale:", "[1] C.UTF-8/C.UTF-8/C.UTF-8/C/C.UTF-8/C.UTF-8", "", "time zone: Asia/Shanghai", "tzcode source: internal", "", "attached base packages:", "[1] stats     graphics  grDevices utils     datasets  methods   base     ", "", "loaded via a namespace (and not attached):", "[1] compiler_4.5.1 digest_0.6.37  jsonlite_2.0.0"],
+  "elapsed_seconds": 498.441,
+  "completed": "2026-10-25T15:00:30+0800"
+}

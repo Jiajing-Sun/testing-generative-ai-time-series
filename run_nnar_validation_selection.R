@@ -42,7 +42,7 @@ if (!mode %in% c("full", "smoke")) {
 output_dir <- Sys.getenv(
   "JTSA_NNAR_SELECTION_OUTPUT_DIR",
   unset = file.path(
-    analysis_dir, "reproduced_results", "nnar_selection"
+    analysis_dir, "reproduced_results"
   )
 )
 dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
@@ -65,8 +65,8 @@ normalize_development_input <- function(spec) {
   relative <- as.character(spec$path)
   normalized_relative <- gsub("\\\\", "/", relative)
   permitted <- c(
-    "data/processed/training_returns_scaled.csv",
-    "data/processed/validation_returns_scaled.csv"
+    "data/training_returns_scaled.csv",
+    "data/validation_returns_scaled.csv"
   )
   if (!normalized_relative %in% permitted) {
     stop("Selection inputs must be the supplied training and validation files.",

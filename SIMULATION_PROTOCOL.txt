@@ -1,0 +1,132 @@
+Revised Monte Carlo protocol
+
+This document describes the frozen designs in revision_simulation_config.json.
+The JSON timestamp and SHA-256 hash identify the precise frozen protocol. Formal
+and validation random seeds are distinct. The complete grid is reported.
+
+Common design
+-------------
+P = 5: every block contains six successive observations. Retained path lengths
+are Te = 250, 500, 1000. The observed block counts are n = Te - P. Each of
+M = n / 5 independent generated paths contributes ell = 5 anchors sampled
+uniformly without replacement from {0,...,n-1}. Thus N = M ell = n. Paths
+are sampled independently of the observed series. Block coordinates are ordered
+newest date first, with the coordinates at each date contiguous. Within a path,
+the recorded anchor order is preserved; simultaneous row/column permutations
+leave the test unchanged.
+
+Each main setting has 2,000 Monte Carlo replications and B = 999
+bootstrap draws. The plus-one p-value counts ties in its numerator, and the
+rejection rule is p <= .05. The default scale is sigma0_squared =
+2 * median(chi-squared with d(P+1) degrees of freedom), a deterministic common
+rule based on dimension rather than observed outcomes. The observed multiplier
+bandwidth is b0 = max{2(P+1), floor(n^(1/4))}, equal to 12 in this grid.
+
+All observations have zero mean and unit marginal variance. Every null below
+is exact at every finite sample size: the observed and generated series have
+the same stationary law and use independent innovations. No estimated-model
+error or approximate burn-in is included in size calculations.
+
+S1_AR: Gaussian AR(1)
+Y_t = .6 Y_(t-1) + .8 epsilon_t, epsilon_t iid N(0,1). The first retained
+observation is an independent N(0,1) draw, giving exact stationary initialization.
+
+S2_T5: heavy-tailed MA(1)
+Y_t = (epsilon_t + .6 epsilon_(t-1))/sqrt(1.36), where epsilon_t is t_5 divided
+by sqrt(5/3). The independent epsilon_0 is generated explicitly. The process
+is exactly stationary and one-dependent; gamma(0)=1, gamma(1)=.6/1.36 and
+all higher-lag autocovariances are zero.
+
+S3_PRODUCT: nonlinear product process
+Y_t = epsilon_t epsilon_(t-1), with iid standard normal innovations. The process
+is one-dependent with mean zero, variance one and zero linear autocovariance
+at every nonzero lag. Cov(Y_t^2,Y_(t+1)^2)=3-1=2. Both sides use this process.
+
+S4_CROSS: three-dimensional cross-lag process
+Y_t = (epsilon_t, c epsilon_(t-1)+sqrt(1-c^2) zeta_t, xi_t)', c=.5, with all
+innovation sequences iid standard normal and mutually independent. Each
+coordinate is Gaussian white noise, the contemporaneous covariance is I_3,
+and Cov(Y_(1,t-1),Y_(2,t))=c. Both sides use this exact process.
+
+Alternatives and their scientific roles
+--------------------------------------
+A1_PRODUCT_HALF and A2_PRODUCT_FULL isolate nonlinear serial dependence.
+The observed series is sqrt(1-theta^2) z_t + theta epsilon_t epsilon_(t-1).
+The generated series is sqrt(1-theta^2) z_tilde_t + theta u_t v_t, with
+independent iid standard normal sequences. theta=.5 and 1 are both included.
+The two one-time distributions are exactly equal; both means are zero, both
+variances are one, and both linear autocovariances vanish at every nonzero lag.
+The observed adjacent-square covariance is 2 theta^4; it is zero for the
+independent generated series. Thus their difference is in within-block
+nonlinear dependence, not a discrepancy in the marginal distribution.
+
+A3_TAIL isolates distributional information beyond linear autocovariances.
+The observed series is the t_5 MA(1) in S2_T5; the generator has the same MA
+coefficient and standard normal innovations. Means, variances and the entire
+linear autocovariance function match. Their one-time tails differ. This design
+is not described as having equal one-time marginal distributions.
+
+A4_CROSS_WEAK and A5_CROSS_STRONG isolate cross-coordinate lead-lag dependence.
+The observed process is S4_CROSS with c=.2 or .5; generated c=0. Every
+coordinate's one-time marginal and own linear autocovariances match, as does
+the contemporaneous covariance I_3. The cross-lag covariance differs, so this
+is not described as equality of the complete vector autocovariance function.
+
+Sensitivity and complete reporting
+----------------------------------
+At Te=500, S1_AR, S2_T5 and A2_PRODUCT_FULL use the full 3 x 3 grid:
+sigma/sigma0 in {.5,1,2}, b/b0 in {1,1.5,2}, hence b=12,18,24. The baseline
+cells are reused, yielding 27 main cells plus 24 additional settings, or 51
+settings and 102,000 formal tests in total. There is no result-dependent
+pruning. Common data and anchors are used across settings within a replication;
+bootstrap seed labels are also common. A change in b changes the length of
+the underlying Rademacher bank, so it does not imply identical innovations
+between bandwidth settings. Paired sensitivity uncertainty is computed from
+the actual paired rejection indicators.
+
+Size, power, Monte Carlo standard errors, 95% Wilson intervals, valid attempts,
+failed attempts, runtime and all per-replication results are retained. Failed
+attempts are never silently replaced. Nominal power is not adjusted to hide
+size distortion. No auxiliary comparator is introduced with an invalid iid
+calibration. The original Gaussian-block null and AR alternatives are retained
+as supplied reference evidence rather than recomputed unnecessarily.
+
+Exact computational acceleration
+--------------------------------
+Let K be the full Gaussian Gram matrix on n observed blocks and M ell generated
+blocks. Replace each generated group of ell features by its path mean, while
+retaining every observed feature. If A performs these averages, the compressed
+Gram is C=A'KA. Observed-statistic coefficients become (1/n,...,1/n,-1/M,...,-1/M).
+Generated bootstrap coefficients become
+-sqrt{(1-lambda) ell/(M-1)} eta_m, where eta_m denotes independent Rademacher
+path signs centered across paths and
+lambda=N/(n+N). The resulting quadratic forms equal the full-Gram forms.
+This is exact aggregation of repeated within-path coefficients, not a kernel
+approximation. Gaussian distances and kernels themselves remain exact.
+
+The smoothed, centered observed multipliers are obtained by multiplying the
+same finite Gaussian-filter matrix by the same underlying Rademacher bank.
+The finite-sample centering correction is unchanged. On macOS, R optionally
+calls the system double-precision Accelerate BLAS; other systems use ordinary
+R matrix multiplication. No user-level C++ or Python code is needed. Validation
+compares block extraction, observed statistics, multipliers and p-values to
+the original uncompressed R implementation with separate random seeds.
+
+Reproduction
+------------
+Rscript validate_revision_simulations.R
+Rscript run_revision_simulations.R
+JTSA_REVISION_CONFIG=revision_sensitivity_amendment.json Rscript run_revision_simulations.R
+Rscript summarize_revision_simulations.R
+
+The third command runs the separately documented matching-null amendment in
+SIMULATION_AMENDMENT.txt. Final reporting requires both complete runs. Original
+paired-result inputs are read from the output directory when present, otherwise
+from the supplied results directory beside these scripts.
+
+The main run checkpoints to reproduced_results/revision_simulation_replications.csv and
+can resume after interruption. It refuses to combine different protocol or
+helper-code hashes. To recompute into a fresh directory, set
+JTSA_REVISION_OUTPUT=/absolute/path/to/new_results. For a small development
+run also set JTSA_REVISION_PHASE=check and JTSA_REVISION_REPLICATIONS=10.
+Formal summaries deliberately require the entire frozen 2,000-replication grid.

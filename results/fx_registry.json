@@ -1,0 +1,235 @@
+{
+  "schema_version": "3.0",
+  "study_id": "JTSA_GENERATOR_TEST_STUDY",
+  "root_seed": 20260725,
+  "config_sha256": "ee7576a31e01dbed47f69f6872d4a4087c7b16d23715695c17d8931486726244",
+  "input_hashes": {
+    "training": "8263660a7f49552ef416e862728d123738c12a3cc2774aaf0cb4523c556f00a0",
+    "validation": "d7e97385f37ed7508a23622eceec44a33d0055ad3838c9204c2fd6f4c2885ebc",
+    "scaler": "3d05730a0ae12adffd3e7a21aa51615b469a0c13d3246239e5afb957d9ab53c1",
+    "core": "3af460a7ff8034edcfc90eda7893b02ed64bfbb9a6aa97d2221cb072b1010668",
+    "transport": "509d630bd360afd9409d1918527283ec0066cb00b740e5372256be475b84a41f",
+    "nnar_validation_grid": "7a0c3351137edcc2e75ce969a4f1b6075cb2688972cb2eb4534544b1e480d0f1",
+    "nnar_validation_registry": "fa1a5b0ab41b067b23ab028f472cbf9f7255f1ed8a33b36081a30e2c201173ba",
+    "nnar_validation_candidates": "f666197540e84100887886b799326f5d1a2b8c9c26568e6e20f8a2d11a3d53a6",
+    "nnar_validation_bank_scores": "f58d2c3b27d468e873e948574dd35ead6041fed5b9977e7105282a9069900830",
+    "selected_nnar_checkpoint": "26929402ee35dad244691ead27fc70fca334f6c0efe2cf381eca675dd7f06fa1"
+  },
+  "kernel": {
+    "training_block_count": 512,
+    "sigma": 9.6288795197659471,
+    "sigma_squared": 92.715320806168094
+  },
+  "runtime": {
+    "r_version": "R version 4.5.1 (2025-06-13)",
+    "platform": "aarch64-apple-darwin20",
+    "packages": {
+      "digest": "0.6.37",
+      "jsonlite": "2.0.0",
+      "nnet": "7.3.20",
+      "ranger": "0.17.0"
+    }
+  },
+  "settings": {
+    "retrieval_id": "20260718T085210Z",
+    "series": ["AUD", "CAD", "JPY", "GBP", "CHF", "SEK"],
+    "training_rows": 5784,
+    "core_rows": 471,
+    "transport_rows": 1588,
+    "maximum_horizon": 5,
+    "core_observed_blocks": 466,
+    "transport_observed_blocks": 1583,
+    "generated_paths": 99,
+    "anchors_per_path": 5,
+    "generated_blocks": 495,
+    "burn_in": 1000,
+    "bootstrap_draws": 999,
+    "alpha": 0.050000000000000003,
+    "observed_multiplier_bandwidth": 12,
+    "training_bandwidth_blocks": 512,
+    "failure_absolute_scaled_value": 50,
+    "models": ["VAR_RB", "RF_AR", "NNAR_RB"],
+    "nnar_hidden_units": 8,
+    "nnar_weight_decay": 0.10000000000000001,
+    "nnar_max_iterations": 1000,
+    "nnar_relative_tolerance": 9.9999999999999995e-08
+  },
+  "nnar_validation_selection": {
+    "registry_sha256": "fa1a5b0ab41b067b23ab028f472cbf9f7255f1ed8a33b36081a30e2c201173ba",
+    "selected_candidate_id": "L05_H04_D0p100",
+    "minimum_mean_candidate_id": "L05_H16_D0p100",
+    "one_standard_error_threshold": 0.0032747165938053777,
+    "selected_candidate": {
+      "candidate_id": "L05_H04_D0p100",
+      "lag_length": 5,
+      "hidden_units": 4,
+      "weight_decay": 0.10000000000000001,
+      "max_iterations": 1000,
+      "relative_tolerance": 9.9999999999999995e-08,
+      "fit_seed": 100157922,
+      "convergence_code": 0,
+      "fitted_weights": 154,
+      "training_rmse": 1.2578228782968524,
+      "deterministic_banks": 5,
+      "successful_banks": 5,
+      "validation_rows": 1191,
+      "validation_blocks": 1186,
+      "generated_paths": 99,
+      "anchors_per_path": 5,
+      "generated_blocks": 495,
+      "sigma_squared": 92.715320806168094,
+      "mean_validation_mmd_squared": 0.0031310252886454213,
+      "se_validation_mmd_squared": 0.00029005683135212426,
+      "sqrt_mean_validation_mmd_squared": 0.05595556530538693,
+      "fit_seconds": 2.7297220230102539,
+      "bank_seconds": 1.8813414573669434,
+      "elapsed_seconds": 4.6116585731506348,
+      "status": "SUCCESS",
+      "within_one_se": true,
+      "selected": true,
+      "warnings": "",
+      "error": ""
+    },
+    "exact_checkpoint_reused": true,
+    "evaluation_period_used_for_selection": false
+  },
+  "economic_diagnostics": {
+    "descriptive_not_inferential": true,
+    "marginal": "per-currency empirical-CDF KS distance",
+    "return_acf_lags": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "squared_return_acf_lags": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "correlation": "RMSE across 15 contemporaneous currency pairs",
+    "lower_tail_probability": 0.050000000000000003,
+    "lower_tail_thresholds": "source-specific inverse empirical CDF",
+    "volatility_window": 20,
+    "volatility_threshold_probability": 0.80000000000000004,
+    "block_horizon": 5,
+    "common_block_anchors": true
+  },
+  "models": {
+    "VAR_RB": {
+      "model": "VAR_RB",
+      "status": "SUCCESS",
+      "error": null,
+      "warnings": [],
+      "elapsed_seconds": 6.2884988784790039,
+      "fit_elapsed_seconds": 0.027274847030639648,
+      "simulation_elapsed_seconds": 6.2003328800201416,
+      "path_seeds": [242582688, 103324384, 95690386, 69174046, 159584757, 177633163, 223790361, 179291019, 48122515, 159332638, 103980338, 241024699, 246005868, 67312414, 121166485, 203115504, 124070785, 50957127, 190647239, 256072829, 52467724, 151783472, 67482561, 46803626, 264557064, 30207539, 186648832, 65221157, 152820200, 58380906, 97480733, 260626105, 216644826, 255655708, 174816574, 209351747, 36492591, 226320825, 73904142, 61681488, 163190867, 58586501, 218036403, 144045101, 123473033, 90309129, 158488451, 3821926, 141638481, 9494509, 139272707, 3989294, 105428126, 56847831, 82574373, 83359845, 149478264, 190992939, 200681137, 239593125, 89559707, 88042522, 191593079, 187000819, 197114446, 41199706, 211750384, 53136476, 250417337, 186288437, 145927209, 38035758, 13918943, 85072661, 58720253, 215428996, 173478192, 55608928, 103747956, 26400127, 247001239, 261701799, 143779725, 260797116, 72691167, 2150817, 89185914, 73590878, 39902218, 263450429, 86506048, 207903361, 124793203, 156267650, 73832848, 156722916, 146242265, 119700138, 239776384],
+      "selected_lag": 1,
+      "lag_length": null,
+      "hidden_units": null,
+      "weight_decay": null,
+      "fitted_weights": null,
+      "max_iterations": null,
+      "convergence_code": null,
+      "validation_selected_candidate": null
+    },
+    "RF_AR": {
+      "model": "RF_AR",
+      "status": "SUCCESS",
+      "error": null,
+      "warnings": [],
+      "elapsed_seconds": 795.65216517448425,
+      "fit_elapsed_seconds": 62.521094083786011,
+      "simulation_elapsed_seconds": 733.09839177131653,
+      "path_seeds": [130011368, 199599643, 10562516, 4418307, 62851362, 119708778, 258135928, 66523492, 69671553, 237164631, 133442426, 32915564, 237083686, 181858114, 113803137, 254686346, 154509119, 118872699, 44319577, 199426348, 139509245, 61198381, 168732977, 28717091, 75556520, 150529193, 68006977, 184384682, 97680298, 254746849, 166355415, 202111587, 100159840, 94678326, 89560976, 104812885, 171427544, 208771276, 12260306, 265738828, 106920998, 5509928, 140343829, 72012952, 256254980, 79600045, 222750353, 264483704, 131292028, 15486273, 154411001, 255441668, 38895665, 202734535, 19279639, 85011344, 181954761, 25057111, 20015353, 162464274, 149889421, 258190363, 185955784, 146695142, 88283229, 180889079, 112388911, 110399914, 183958870, 181300040, 267455619, 127269582, 121224564, 170430456, 162668756, 125505427, 72133090, 174092461, 173010924, 86258006, 206079846, 193992168, 54227614, 228058001, 150437813, 115586539, 162734498, 266510147, 146880696, 183007593, 126182835, 143087478, 189765996, 222944580, 213270644, 208594784, 82496323, 96156631, 179871880],
+      "selected_lag": null,
+      "lag_length": null,
+      "hidden_units": null,
+      "weight_decay": null,
+      "fitted_weights": null,
+      "max_iterations": null,
+      "convergence_code": null,
+      "validation_selected_candidate": null
+    },
+    "NNAR_RB": {
+      "model": "NNAR_RB",
+      "status": "SUCCESS",
+      "error": null,
+      "warnings": [],
+      "elapsed_seconds": 1.2303690910339355,
+      "fit_elapsed_seconds": 2.7297220230102539,
+      "simulation_elapsed_seconds": 1.1919660568237305,
+      "path_seeds": [32122463, 15781131, 236301262, 27617634, 253664231, 56432887, 161237581, 73694185, 150571093, 97896885, 172181832, 113590338, 185615338, 163469042, 63197981, 136918117, 209314580, 32993994, 222561157, 8206162, 14624304, 60768531, 194541466, 127976112, 38182518, 168328823, 17057702, 132280880, 12287371, 181832988, 10998919, 3778538, 165435801, 166395486, 14714657, 55377141, 230546787, 196975418, 243980620, 166950294, 216028830, 41789529, 128262318, 139233982, 147198082, 55752509, 114187250, 73077451, 156199724, 249026257, 34695868, 98388301, 2156942, 92836789, 98922780, 71939591, 66195412, 229718427, 116825710, 154504859, 244801749, 22680047, 158229634, 51237985, 206280094, 89642890, 230457422, 117819934, 26319829, 229547154, 24092659, 109297481, 180925997, 171213764, 253695715, 35912354, 54641506, 176201250, 169004171, 86110940, 126156697, 216084269, 8260718, 190087006, 72947427, 98005692, 8114835, 119821325, 3247511, 63595638, 191035133, 168729705, 238219218, 40828951, 127667169, 159891231, 78175212, 20076836, 114612027],
+      "selected_lag": 5,
+      "lag_length": 5,
+      "hidden_units": 4,
+      "weight_decay": 0.10000000000000001,
+      "fitted_weights": 154,
+      "max_iterations": 1000,
+      "convergence_code": 0,
+      "validation_selected_candidate": "L05_H04_D0p100"
+    }
+  },
+  "artifacts": {
+    "results": {
+      "file": "fx_results.csv",
+      "sha256": "3738f2ae403abe9bfd3619fddaa94a7cd203c996c5c64852aa664c8e4a851825"
+    },
+    "horizons": {
+      "file": "fx_horizons.csv",
+      "sha256": "b066af785e12d6c3c41b3fc3e2c42136424e34c4ae623f2b2d2a47871a0ae490"
+    },
+    "diagnostics": [
+      {
+        "name": "summary",
+        "file": "fx_diagnostics_summary.csv",
+        "sha256": "066adb81fcd3b17965bbf60652b07878e00e5305c0bd7613857fa60b88cf5543"
+      },
+      {
+        "name": "marginal",
+        "file": "fx_diagnostics_marginal.csv",
+        "sha256": "98cf8793c9ed99b4857b37b180d74ccf4f2e30197f74ee15fc2bf51ec58e4916"
+      },
+      {
+        "name": "return_acf",
+        "file": "fx_diagnostics_return_acf.csv",
+        "sha256": "0d07a0b605e65759debc63805d9b4586c12ca5e6acb8f3d2c95aaf03ea9e8001"
+      },
+      {
+        "name": "squared_return_acf",
+        "file": "fx_diagnostics_squared_return_acf.csv",
+        "sha256": "e93c7b799ea4acd4f448c56a523d78907f2a5e8427589836aca89232b9561832"
+      },
+      {
+        "name": "correlation",
+        "file": "fx_diagnostics_correlation.csv",
+        "sha256": "09e2618eda6c0ed4afcfe836251155e0a01c8b0235af1ad34ff07cf8737c7f7e"
+      },
+      {
+        "name": "lower_tail_coexceedance",
+        "file": "fx_diagnostics_lower_tail_coexceedance.csv",
+        "sha256": "f017f5ccef5f5b80fe1480daf4b52efdd82b848e0f724ef725999c23037fb482"
+      },
+      {
+        "name": "volatility_duration",
+        "file": "fx_diagnostics_volatility_duration.csv",
+        "sha256": "2f425650b4e75e73d5db7245f569667dbb03b859972134fbf68f735c809dc362"
+      },
+      {
+        "name": "block_mmd",
+        "file": "fx_diagnostics_block_mmd.csv",
+        "sha256": "e42d61ad2b62dae0165687b8369be8961493c4d0b1993612e86d65ea9797c638"
+      },
+      {
+        "name": "definitions",
+        "file": "fx_diagnostics_definitions.csv",
+        "sha256": "19417f1b5a39b47c5cbb2978235fcb93d14dc25cc5e6cac8b0895c3cc861ca6e"
+      }
+    ]
+  },
+  "status": "PASS"
+}

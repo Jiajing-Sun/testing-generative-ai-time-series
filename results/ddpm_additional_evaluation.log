@@ -1,0 +1,24 @@
+                   study_id root_seed sample     sample_role inferential
+1 JTSA_GENERATOR_TEST_STUDY  20260725   CORE core_evaluation       FALSE
+  first_date  last_date observed_rows observed_blocks generated_blocks
+1 2018-04-02 2020-02-21           471             466              495
+           model  status training_seed selected_training_step
+1 TCN_DDPM_seed2 SUCCESS    2026102502                   2000
+  validation_noise_mse       mmd statistic p_value primary_family_adjusted_p
+1            0.5367123 0.5105422  62.56493   0.001                        NA
+  primary_family_reject_0_05 reject_0_05 permutation_mmd permutation_statistic
+1                         NA        TRUE       0.5213855              65.25077
+  permutation_p_value permutation_reject_0_05 elapsed_seconds error
+1               0.001                    TRUE         41.7642      
+                   study_id root_seed sample     sample_role inferential
+1 JTSA_GENERATOR_TEST_STUDY  20260725   CORE core_evaluation       FALSE
+  first_date  last_date observed_rows observed_blocks generated_blocks
+1 2018-04-02 2020-02-21           471             466              495
+           model  status training_seed selected_training_step
+1 TCN_DDPM_seed3 SUCCESS    2026102503                   2000
+  validation_noise_mse       mmd statistic p_value primary_family_adjusted_p
+1            0.5373517 0.4664893  52.23373   0.001                        NA
+  primary_family_reject_0_05 reject_0_05 permutation_mmd permutation_statistic
+1                         NA        TRUE       0.4764998              54.49958
+  permutation_p_value permutation_reject_0_05 elapsed_seconds error
+1               0.001                    TRUE        68.97304      

@@ -1,0 +1,4 @@
+"training_seed","primary","parameter_count","training_updates","selected_step","validation_noise_mse","cpu_threads","elapsed_seconds","training_registry_status","training_metadata_recovered"
+2026102501,TRUE,48838,8000,2250,0.535377599298954,3,2655.60026192665,"RECOVERED_METADATA_PASS",TRUE
+2026102502,FALSE,48838,8000,2000,0.53671234101057,1,1941.95849180222,"PASS",FALSE
+2026102503,FALSE,48838,8000,2000,0.537351667881012,1,1932.73638105392,"PASS",FALSE

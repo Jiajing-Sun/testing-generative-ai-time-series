@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "evaluation_data_read": false,
+  "model_training_repeated": false,
+  "checks": [
+    {
+      "training_seed": 2026102501,
+      "status": "PASS",
+      "checkpoint_sha256": "f38216a36dcfefb30871979953d904e21a9e51c0d208dc78cd0ce0737925d0a3",
+      "validation_evaluations": 32,
+      "training_updates": 8000,
+      "selected_step": 2250,
+      "recorded_validation_noise_mse": 0.53537759929895401,
+      "recomputed_validation_noise_mse": 0.53537759929895401,
+      "absolute_difference": 0,
+      "checkpoint_unchanged": true,
+      "training_registry_status": "RECOVERED_METADATA_PASS"
+    },
+    {
+      "training_seed": 2026102502,
+      "status": "PASS",
+      "checkpoint_sha256": "658d66306fd4132214012f67a53b9b55ab27860de774c291f97b454763639391",
+      "validation_evaluations": 32,
+      "training_updates": 8000,
+      "selected_step": 2000,
+      "recorded_validation_noise_mse": 0.53671234101057053,
+      "recomputed_validation_noise_mse": 0.53671234846115112,
+      "absolute_difference": 7.4505805969238281e-09,
+      "checkpoint_unchanged": true,
+      "training_registry_status": "PASS"
+    },
+    {
+      "training_seed": 2026102503,
+      "status": "PASS",
+      "checkpoint_sha256": "63356171224155566c67f1466ef34b42f014fea86a5185d9bc5d1f1e7f71334a",
+      "validation_evaluations": 32,
+      "training_updates": 8000,
+      "selected_step": 2000,
+      "recorded_validation_noise_mse": 0.53735166788101196,
+      "recomputed_validation_noise_mse": 0.53735162690281868,
+      "absolute_difference": 4.0978193283081055e-08,
+      "checkpoint_unchanged": true,
+      "training_registry_status": "PASS"
+    }
+  ]
+} 

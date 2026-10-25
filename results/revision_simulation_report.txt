@@ -1,0 +1,90 @@
+JTSA revised simulation evidence
+Protocol frozen: 2026-10-25T14:30:57+08:00
+Matching nonlinear-null amendment frozen: 2026-10-25T14:52:11+0800
+The eight additional matching-null settings were added after the initial sensitivity summaries; all original settings remain unchanged.
+Original configuration SHA-256: 01bcc9cbe052d917e9205575f6566013cf48859ca58748407b63406106466ec8
+Amendment configuration SHA-256: cb70ab3a535d19a186ab179b837121854fa464a580f80323127086641793357a
+Helper code SHA-256: e812eecf4ac21c1350abfd1255a13ecb59337a99fb08e3d42f7f4f2b0838542d
+Complete grid: 59 settings x 2000 replications = 118000 tests; B=999.
+Valid tests: 118000. Failed tests: 0.
+Original run: 49.3 minutes with 4 worker processes; amendment: 8.3 minutes with 2 workers (runs overlap).
+Combined aggregate bank worker time: 207.3 minutes.
+Numerical backend: Apple Accelerate, double precision.
+
+Every main cell is reported below. Rejection rates and 95% Wilson intervals are percentages.
+          design   Te rejection_percent wilson_lower_percent wilson_upper_percent failures
+           S1_AR  250              7.40                 6.33                 8.63        0
+           S1_AR  500              5.90                 4.95                 7.02        0
+           S1_AR 1000              5.75                 4.81                 6.86        0
+           S2_T5  250              6.20                 5.22                 7.34        0
+           S2_T5  500              6.00                 5.04                 7.13        0
+           S2_T5 1000              4.90                 4.04                 5.94        0
+      S3_PRODUCT  250              5.45                 4.54                 6.53        0
+      S3_PRODUCT  500              6.35                 5.36                 7.50        0
+      S3_PRODUCT 1000              4.95                 4.08                 5.99        0
+        S4_CROSS  250              5.30                 4.40                 6.37        0
+        S4_CROSS  500              4.55                 3.72                 5.55        0
+        S4_CROSS 1000              4.25                 3.45                 5.23        0
+ A1_PRODUCT_HALF  250              6.20                 5.22                 7.34        0
+ A1_PRODUCT_HALF  500              5.70                 4.77                 6.80        0
+ A1_PRODUCT_HALF 1000              5.30                 4.40                 6.37        0
+ A2_PRODUCT_FULL  250              7.90                 6.80                 9.16        0
+ A2_PRODUCT_FULL  500              7.35                 6.29                 8.58        0
+ A2_PRODUCT_FULL 1000             11.10                 9.80                12.55        0
+         A3_TAIL  250              8.00                 6.89                 9.27        0
+         A3_TAIL  500              8.30                 7.17                 9.59        0
+         A3_TAIL 1000              8.70                 7.54                10.02        0
+   A4_CROSS_WEAK  250              5.30                 4.40                 6.37        0
+   A4_CROSS_WEAK  500              6.15                 5.18                 7.29        0
+   A4_CROSS_WEAK 1000              6.55                 5.55                 7.72        0
+ A5_CROSS_STRONG  250              8.95                 7.78                10.28        0
+ A5_CROSS_STRONG  500             14.30                12.83                15.90        0
+ A5_CROSS_STRONG 1000             34.75                32.69                36.86        0
+
+Sensitivity at Te=500; sigma_multiplier changes sigma, not sigma squared.
+          design sigma_multiplier bandwidth rejection_percent wilson_lower_percent wilson_upper_percent
+           S1_AR              0.5        12              5.50                 4.58                 6.59
+           S1_AR              0.5        18              5.90                 4.95                 7.02
+           S1_AR              0.5        24              5.70                 4.77                 6.80
+           S1_AR              1.0        12              5.90                 4.95                 7.02
+           S1_AR              1.0        18              6.40                 5.41                 7.56
+           S1_AR              1.0        24              6.80                 5.78                 7.99
+           S1_AR              2.0        12              6.80                 5.78                 7.99
+           S1_AR              2.0        18              6.65                 5.64                 7.83
+           S1_AR              2.0        24              6.95                 5.92                 8.15
+           S2_T5              0.5        12              5.75                 4.81                 6.86
+           S2_T5              0.5        18              5.65                 4.72                 6.75
+           S2_T5              0.5        24              5.55                 4.63                 6.64
+           S2_T5              1.0        12              6.00                 5.04                 7.13
+           S2_T5              1.0        18              6.20                 5.22                 7.34
+           S2_T5              1.0        24              6.25                 5.27                 7.40
+           S2_T5              2.0        12              5.40                 4.49                 6.48
+           S2_T5              2.0        18              5.90                 4.95                 7.02
+           S2_T5              2.0        24              6.15                 5.18                 7.29
+      S3_PRODUCT              0.5        12              5.60                 4.67                 6.70
+      S3_PRODUCT              0.5        18              5.70                 4.77                 6.80
+      S3_PRODUCT              0.5        24              5.65                 4.72                 6.75
+      S3_PRODUCT              1.0        12              6.35                 5.36                 7.50
+      S3_PRODUCT              1.0        18              6.20                 5.22                 7.34
+      S3_PRODUCT              1.0        24              6.05                 5.09                 7.18
+      S3_PRODUCT              2.0        12              5.80                 4.86                 6.91
+      S3_PRODUCT              2.0        18              6.20                 5.22                 7.34
+      S3_PRODUCT              2.0        24              6.45                 5.45                 7.61
+ A2_PRODUCT_FULL              0.5        12             21.50                19.76                23.35
+ A2_PRODUCT_FULL              0.5        18             21.10                19.37                22.94
+ A2_PRODUCT_FULL              0.5        24             21.50                19.76                23.35
+ A2_PRODUCT_FULL              1.0        12              7.35                 6.29                 8.58
+ A2_PRODUCT_FULL              1.0        18              7.65                 6.56                 8.90
+ A2_PRODUCT_FULL              1.0        24              7.65                 6.56                 8.90
+ A2_PRODUCT_FULL              2.0        12              5.45                 4.54                 6.53
+ A2_PRODUCT_FULL              2.0        18              5.75                 4.81                 6.86
+ A2_PRODUCT_FULL              2.0        24              5.85                 4.90                 6.97
+
+Paired original-result differences and Monte Carlo uncertainty, in percentage points.
+                       comparison   Te pairs difference_percentage_points paired_mcse_percentage_points lower_percentage_points upper_percentage_points
+ AR generated phi 0.00 minus 0.35 1000  2000                        79.15                     0.9085987                77.36810                80.93190
+ AR generated phi 0.35 minus 0.50 1000  2000                        14.75                     0.7931162                13.19458                16.30542
+ AR generated phi 0.00 minus 0.50 1000  2000                        93.90                     0.5352927                92.85021                94.94979
+  Generator-only minus two-source  250  2000                        42.55                     1.1058301                40.38130                44.71870
+  Generator-only minus two-source  500  2000                        43.60                     1.1091145                41.42486                45.77514
+  Generator-only minus two-source 1000  2000                        44.10                     1.1105006                41.92214                46.27786

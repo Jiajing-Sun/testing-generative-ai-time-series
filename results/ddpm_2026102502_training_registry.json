@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "model": "TCN_DDPM",
+  "training_seed": 2026102502,
+  "primary": false,
+  "parameter_count": 48838,
+  "executed_steps": 8000,
+  "selected_step": 2000,
+  "selected_validation_noise_mse": 0.53671234101057053,
+  "configuration_sha256": "b24274bab949de0349369457d09f38e2a3f8b741b9937f1b56d52547baec9993",
+  "model_code_sha256": "f6b6b1ddc265f211ef3a7a88f77af51d9f6718eed5b58efb8b728d596c1f0134",
+  "training_sha256": "8263660a7f49552ef416e862728d123738c12a3cc2774aaf0cb4523c556f00a0",
+  "validation_sha256": "d7e97385f37ed7508a23622eceec44a33d0055ad3838c9204c2fd6f4c2885ebc",
+  "checkpoint_sha256": "658d66306fd4132214012f67a53b9b55ab27860de774c291f97b454763639391",
+  "selection_target": "Lowest fixed-bank validation noise-prediction MSE among EMA checkpoints at steps 250,500,...,8000; earliest checkpoint breaks exact ties",
+  "isolation_audit": {
+    "training_only_parameter_fit": true,
+    "validation_only_checkpoint_selection": true,
+    "evaluation_period_read": false
+  },
+  "runtime": {
+    "R": "R version 4.5.1 (2025-06-13)",
+    "torch": "0.17.0",
+    "device": "CPU",
+    "threads": 1
+  },
+  "elapsed_seconds": 1941.9584918022156
+}

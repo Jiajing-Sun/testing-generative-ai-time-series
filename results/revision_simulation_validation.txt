@@ -1,0 +1,35 @@
+Backend: Apple Accelerate, double precision 
+          design statistic_difference p_reference p_optimized
+           S1_AR        -7.327472e-15       0.324       0.324
+           S2_T5         5.662137e-15       0.336       0.336
+      S3_PRODUCT        -2.220446e-16       0.197       0.197
+        S4_CROSS         2.386980e-15       0.232       0.232
+ A1_PRODUCT_HALF         8.743006e-15       0.916       0.916
+ A2_PRODUCT_FULL         3.830269e-15       0.639       0.639
+         A3_TAIL         6.994405e-15       0.240       0.240
+   A4_CROSS_WEAK         3.330669e-16       0.031       0.031
+ A5_CROSS_STRONG         3.330669e-15       0.406       0.406
+Benchmark Te = 250 : 0.02, 0.023, 0.023 seconds per replicate.
+Benchmark Te = 500 : 0.066, 0.061, 0.066 seconds per replicate.
+Benchmark Te = 1000 : 0.286, 0.241, 0.221 seconds per replicate.
+All exactness checks passed. Validation seeds are separate from formal seeds.
+Full-bootstrap check Te= 500 b= 18 maximum absolute error= 1.3822e-14 
+Full-bootstrap check Te= 1000 b= 24 maximum absolute error= 3.0198e-14 
+Unequal-size check n=466, N=495 passed.
+ replication           component      seed          design  Te
+         801             anchors  75192265 A1_PRODUCT_HALF 250
+        1266             anchors  75192265 A1_PRODUCT_HALF 250
+        1232           generated 191442404 A1_PRODUCT_HALF 250
+         356 observed_multiplier 191442404 A1_PRODUCT_HALF 250
+         789             anchors  38962344 A2_PRODUCT_FULL 250
+        1458             anchors  38962344 A2_PRODUCT_FULL 250
+        1181           generated 259432832   A4_CROSS_WEAK 500
+        1910           generated 259432832   A4_CROSS_WEAK 500
+         126           generated 127726022        S4_CROSS 500
+         247           generated 127726022        S4_CROSS 500
+Seed collisions are documented; complete replicate banks remain distinct.
+Full saved-result audit: 118000 valid rows; 59 expected cells, each with replications 1:2000.
+Configuration, helper, finite-statistic, bootstrap-p-value, and rejection checks passed.
+Original raw SHA-256: edcd8fbcb0786c5fc90007b6ba1e99e8f93bc324ff10ead3add5563ac4619965 
+Amendment raw SHA-256: fd7f212d09dd91df51f7be6d2b2a922be1d4ee2fff0350f1b84b7cf04f2d8ee1 
+Five formal saved replications replayed with matching data hashes, p-values, and statistics.

@@ -1,0 +1,37 @@
+Start seed 2026102501: 48838 parameters; 8000 steps; 3 CPU threads.
+seed=2026102501 step=250 train=0.675191 validation=0.715542 best_step=250 elapsed=41.3s
+seed=2026102501 step=500 train=0.513441 validation=0.580028 best_step=500 elapsed=81.1s
+seed=2026102501 step=750 train=0.504630 validation=0.550381 best_step=750 elapsed=143.4s
+seed=2026102501 step=1000 train=0.496022 validation=0.541721 best_step=1000 elapsed=205.2s
+seed=2026102501 step=1250 train=0.485372 validation=0.538151 best_step=1250 elapsed=278.5s
+seed=2026102501 step=1500 train=0.490767 validation=0.536486 best_step=1500 elapsed=349.4s
+seed=2026102501 step=1750 train=0.489449 validation=0.535790 best_step=1750 elapsed=433.3s
+seed=2026102501 step=2000 train=0.481858 validation=0.535413 best_step=2000 elapsed=515.7s
+seed=2026102501 step=2250 train=0.488373 validation=0.535378 best_step=2250 elapsed=597.8s
+seed=2026102501 step=2500 train=0.472704 validation=0.535483 best_step=2250 elapsed=702.5s
+seed=2026102501 step=2750 train=0.475462 validation=0.535680 best_step=2250 elapsed=816.4s
+seed=2026102501 step=3000 train=0.459750 validation=0.536061 best_step=2250 elapsed=958.1s
+seed=2026102501 step=3250 train=0.471694 validation=0.536932 best_step=2250 elapsed=1124.0s
+seed=2026102501 step=3500 train=0.475979 validation=0.537772 best_step=2250 elapsed=1239.4s
+seed=2026102501 step=3750 train=0.466227 validation=0.538659 best_step=2250 elapsed=1358.0s
+seed=2026102501 step=4000 train=0.460067 validation=0.539840 best_step=2250 elapsed=1458.5s
+seed=2026102501 step=4250 train=0.462614 validation=0.541414 best_step=2250 elapsed=1591.5s
+seed=2026102501 step=4500 train=0.468756 validation=0.543481 best_step=2250 elapsed=1724.4s
+seed=2026102501 step=4750 train=0.458013 validation=0.545635 best_step=2250 elapsed=1906.6s
+seed=2026102501 step=5000 train=0.454081 validation=0.547803 best_step=2250 elapsed=1981.8s
+seed=2026102501 step=5250 train=0.461061 validation=0.550556 best_step=2250 elapsed=2070.8s
+seed=2026102501 step=5500 train=0.460796 validation=0.553178 best_step=2250 elapsed=2118.3s
+seed=2026102501 step=5750 train=0.452079 validation=0.556249 best_step=2250 elapsed=2175.4s
+seed=2026102501 step=6000 train=0.455328 validation=0.559243 best_step=2250 elapsed=2250.9s
+seed=2026102501 step=6250 train=0.456825 validation=0.562653 best_step=2250 elapsed=2347.2s
+seed=2026102501 step=6500 train=0.442528 validation=0.565707 best_step=2250 elapsed=2416.4s
+seed=2026102501 step=6750 train=0.447450 validation=0.568731 best_step=2250 elapsed=2457.8s
+seed=2026102501 step=7000 train=0.445147 validation=0.571857 best_step=2250 elapsed=2496.4s
+seed=2026102501 step=7250 train=0.445649 validation=0.575144 best_step=2250 elapsed=2538.4s
+seed=2026102501 step=7500 train=0.446837 validation=0.578176 best_step=2250 elapsed=2575.6s
+seed=2026102501 step=7750 train=0.453753 validation=0.581970 best_step=2250 elapsed=2613.3s
+seed=2026102501 step=8000 train=0.457174 validation=0.585555 best_step=2250 elapsed=2655.6s
+Error: unexpected ',' in:
+"  checkpoint_sha256 = digest::digest(file = checkpoint_path, algo = "sha256"),
+  sgo = "sha256"),"
+Execution halted
