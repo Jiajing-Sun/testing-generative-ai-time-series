@@ -171,7 +171,10 @@ and evaluated it on the same sample. We fixed its configuration and primary
 seed before evaluating it. Training and checkpoint selection used only the
 training and validation samples, respectively.
 
-The four reported results use the Bonferroni adjustment `min(1, 4*p)`.
+For the original three tests, the Bonferroni values are `min(1, 3*p)`.
+For the four-way sensitivity check, `fx_primary_family.csv` and the
+`primary_family_adjusted_p` field in the diffusion results use `min(1, 4*p)`.
+Here `primary` refers to the evaluation sample and the selected diffusion fit.
 The corollary's familywise error guarantee requires the whole family to be
 fixed before examining the test sample. The four-model comparison was
 assembled after the original three results were known.

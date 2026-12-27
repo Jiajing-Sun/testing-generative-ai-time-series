@@ -30,18 +30,19 @@ generator. The final path requires no burn-in because it is a joint draw.
 Training has a fixed 8,000-update budget, AdamW learning rate 0.0002, weight
 decay 0.0001, batches of 16 paths and gradient-norm clipping at one. An
 exponential moving average with decay 0.995 supplies candidate checkpoints.
-The checkpoint with the lowest noise-prediction MSE on a fixed validation
-noising bank is selected every 250 updates. Training uses only training
-values; checkpoint selection uses only validation values. All settings and
-three training seeds are declared in `ddpm_config.json` before evaluation.
+Every 250 updates we evaluate noise-prediction MSE on the same validation
+windows and noise draws. We retain the checkpoint with the smallest loss,
+breaking ties in favor of the earliest update. Training uses only training
+values. We set all three seeds in `ddpm_config.json` before evaluating the
+diffusion model.
 
-The first training seed, 2026102501, is the primary fourth generator. Its test
-uses the same primary sample, training-derived kernel scale, five random
-anchors per generated path, 99 paths, maximum horizon five, 999 bootstrap
-draws and observed-multiplier bandwidth 12 as the existing models. The primary
-family therefore contains four fitted generators. The other two training
-seeds give descriptive checks of fitted-state variation; their results are
-not pooled as a training-average test and do not select the reported model.
+Seed 2026102501 supplies the primary diffusion fit. Its test uses the same
+sample, training-derived kernel scale, five random anchors per generated
+path, 99 paths, maximum lag five, 999 bootstrap draws and observed multiplier
+bandwidth 12 as the three autoregressive tests. Those results were already
+known when we added the diffusion model. The four-way Bonferroni adjustment
+therefore serves as a sensitivity check. The other two seeds show how the
+results vary across fits. Only the primary seed enters the four-way calculation.
 
 ## Run
 

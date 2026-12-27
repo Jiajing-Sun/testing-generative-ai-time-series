@@ -1,6 +1,7 @@
 #!/usr/bin/env Rscript
 
-# Join the prespecified four-model family and build the added manuscript rows.
+# The three autoregressive results were known when we added the diffusion fit.
+# The four-way adjustment is a sensitivity check on the primary sample.
 # Extra diffusion seeds remain descriptive and never select the primary model.
 options(stringsAsFactors = FALSE, warn = 1)
 script <- sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE))
