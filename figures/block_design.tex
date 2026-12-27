@@ -1,0 +1,67 @@
+% Figure 1. Schematic example, not realized simulation draws.
+% Compile separately with pdflatex block_design.tex.
+\documentclass[tikz,border=1.5bp]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{142E43}
+\definecolor{obs}{HTML}{00658B}
+\definecolor{syn}{HTML}{9F421B}
+\definecolor{pale}{HTML}{E1F2F7}
+\definecolor{rulecol}{HTML}{C3D2DA}
+\begin{document}
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={font=\sffamily\fontsize{9.5}{11}\selectfont,
+ text=ink,inner sep=0pt,outer sep=0pt},head/.style={font=\sffamily\bfseries\fontsize{11.3}{13}\selectfont,anchor=west},
+ small/.style={font=\sffamily\fontsize{8.8}{10}\selectfont},
+ tag/.style={font=\sffamily\bfseries\fontsize{9.5}{11}\selectfont},
+ ar/.style={-{Stealth[length=4.2bp,width=3.8bp]},line width=.75bp}]
+\path[use as bounding box] (0,0) rectangle (442,173);
+\draw[obs,line width=1.2bp] (1,1)--(209,1);
+\draw[syn,line width=1.2bp] (231,1)--(441,1);
+\node[head,text=obs] at (1,13){(a) One observed series};
+\node[head,text=syn] at (231,13){(b) Independent simulated paths};
+\node[anchor=west] at (1,28){471 dates give 466 overlapping blocks};
+\node[anchor=west] at (231,28){99 paths give $99\times5=495$ sampled blocks};
+\draw[rulecol] (220,1)--(220,140);
+\node[small] at (98,48){Observation index};
+\node[small] at (194,48){Weight};
+\node[small] at (331,48){Sampled block starts};
+\node[small] at (427,48){Weight};
+\fill[pale,rounded corners=1.7bp] (53.5,56) rectangle (143,104);
+\foreach \k in {0,1}{
+ \pgfmathtruncatemacro{\a}{\k+1}
+ \pgfmathsetmacro{\y}{68+24*\k}
+ \node[anchor=west,small] at (1,\y){Block \a};
+ \foreach \q in {0,...,5}{
+   \pgfmathtruncatemacro{\v}{\k+\q}
+   \pgfmathsetmacro{\x}{44.25+18*\v}
+   \ifnum\v=0 \fill[obs!8] (\x-8,\y-9) rectangle (\x+8,\y+9);\fi
+   \ifnum\v=6 \fill[obs!8] (\x-8,\y-9) rectangle (\x+8,\y+9);\fi
+   \node[tag,text=obs] at (\x,\y){\v};
+ }
+ \draw[obs,line width=.85bp,rounded corners=1.8bp] (35.3+18*\k,\y-9) rectangle ++(108,18);
+ \draw[obs,ar] (146+18*\k,\y)--(182,\y);
+ \node[text=obs] at (194,\y){$\widetilde{\xi}^{\,o}_{\k}$};
+ \node[anchor=west,small] at (231,\y){Path \a};
+ \draw[syn,ar] (398,\y)--(414,\y);
+ \node[text=syn] at (427,\y){$\eta_{\a}$};
+}
+\foreach \myrow/\vals in {68/{8,62,147,286,372},92/{21,35,172,315,456}}{
+ \foreach \v [count=\j from 0] in \vals {
+   \pgfmathsetmacro{\x}{278+26.6*\j}
+   \draw[fill=syn!7,draw=syn,line width=.7bp,rounded corners=1.5bp]
+       (\x-11.6,\myrow-9) rectangle ++(23.2,18);
+   \node[text=syn,small] at (\x,\myrow){\v};
+ }
+}
+\draw[obs,line width=.65bp] (54,105)--(54,109)--(143,109)--(143,105);
+\draw[syn,line width=.65bp] (266,105)--(266,109)--(396,109)--(396,105);
+\node[tag,text=obs] at (98.5,121){Five shared dates};
+\node[tag,text=syn] at (331,121){One sign for all five blocks};
+\node at (104,135){Weights are correlated across dates.};
+\node at (336,135){Signs are independent across paths.};
+\draw[ink,line width=.7bp] (104,144)--(104,150)--(336,150)--(336,144);
+\draw[ink,ar] (220,150)--(220,157);
+\node[tag] at (220,167){Combine both weighted samples in each bootstrap draw};
+\end{tikzpicture}
+\end{document}

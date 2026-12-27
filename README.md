@@ -1,19 +1,25 @@
 # Testing Generative Artificial Intelligence for Economic Time Series
 
-R replication code and data for the revised manuscript. The test compares
+This archive contains the R code and data for the revised manuscript. The test compares
 finite-horizon block distributions while accounting separately for dependence
 in one observed series and within independently generated paths.
 
+## December revision
+
+The added checks use the original fitted models and simulation records.
+The scripts below reproduce the sensitivity plot and the new comparison of
+path means. The underlying estimation and test code is unchanged.
+
 ## Layout
 
-The replication programs and configurations are in the repository root. There are two
-one-level folders:
+The replication programs and configurations are in the repository root.
 
 - `data/`: preserved FRED downloads, analysis inputs, and training scaler.
 - `results/`: reported simulation records, summaries, fitted checkpoints,
   generated diffusion paths, and empirical diagnostics.
+- `figures/`: the three paper figures and the LaTeX source for Figure 1.
 
-New calculations use `reproduced_results/`. No superseded working versions are
+The full replication uses `reproduced_results/`. No superseded working versions are
 included in the current repository tree.
 
 ## Software
@@ -71,6 +77,37 @@ the supplied diffusion checkpoints and repeats their tests. Both write to
 `Rscript combine_fx_results.R` joins newly reproduced evaluations in that same
 directory; `JTSA_RESULTS_DIR=results` explicitly rebuilds the supplied tables.
 
+## Additional diagnostics and figures
+
+Run these two commands separately from `run_all.R` in the repository root.
+Both use saved results.
+
+```sh
+Rscript describe_ddpm_path_means.R
+Rscript draw_figures.R
+```
+
+The first command checks `results/ddpm_path_means_by_path.csv` and
+`results/ddpm_path_means_summary.csv`. To write fresh copies, use
+`Rscript describe_ddpm_path_means.R path_mean_results`. For each currency,
+the script computes the range of mean returns across all 5,314 overlapping
+471-observation training windows. It counts how many currencies have path
+means strictly outside their respective ranges in each of the 99 paths per
+fit. Both inputs retain the original training scale. This post-fit summary
+is descriptive only. It played no role in model selection or hypothesis testing.
+
+Figure 1 shows the block design with illustrative sampling positions.
+Compile `block_design.tex` with pdfLaTeX in the `figures/` directory to reproduce it.
+The plot uses the standalone class and TikZ. The original R analyses do not require LaTeX.
+
+For Figure 2 and Figure F.1, respectively, the second command writes `figures/kernel_sensitivity.pdf` and
+`figures/path_means.pdf`.
+
+For the lower-tail diagnostic, read “below” in the archived definitions as
+“at or below.” The calculation in `economic_diagnostics.R` includes ties at
+each currency's source-specific empirical 5% quantile. The original files
+are retained to preserve their recorded hashes.
+
 ## Programs
 
 | Program | Purpose |
@@ -111,8 +148,8 @@ require the full frozen grid.
 `SIMULATION_RUN_PROVENANCE.txt` records the original process logs, post-run
 integrity checks, formal-record replay, and the inherited seed-stream audit.
 
-The diffusion generator learns complete 471-observation, six-currency paths;
-no short-window stitching is used. Seed 2026102501 supplies the primary fitted
+The diffusion model is trained on complete 471-observation windows of all six
+currencies. It generates each path jointly. Seed 2026102501 supplies the primary fitted
 model. Seeds 2026102502 and 2026102503 are descriptive fitted-state checks,
 not models chosen using evaluation outcomes. Train one with
 `Rscript train_ddpm.R 2026102501`. The recorded primary fit uses three CPU
@@ -128,8 +165,16 @@ audit records. The portable `validate_ddpm_checkpoint.R` and
 `validate_ddpm_artifacts.R` check the supplied fits without overwriting them;
 the archived recovery source is not part of `run_all.R`.
 
-The primary inferential family contains VAR-RB, RF-AR, NNAR-RB, and the
-prespecified primary DDPM fit. Bonferroni-adjusted values are `min(1, 4*p)`.
+The July 2026 submission evaluated VAR-RB, RF-AR and NNAR-RB on the primary
+test sample. In October, following a reviewer's request, we added the DDPM
+and evaluated it on the same sample. We fixed its configuration and primary
+seed before evaluating it. Training and checkpoint selection used only the
+training and validation samples, respectively.
+
+The four reported results use the Bonferroni adjustment `min(1, 4*p)`.
+The corollary's familywise error guarantee requires the whole family to be
+fixed before examining the test sample. The four-model comparison was
+assembled after the original three results were known.
 Additional diffusion seeds, lower horizons, time-order permutations, economic
 diagnostics, and the later period are descriptive. With 999 bootstrap draws,
 the plus-one p-value has minimum 0.001; it is not a model-ranking score.
