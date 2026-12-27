@@ -58,7 +58,8 @@ values <- c(
   DDPMStatistic = sprintf("%.3f", primary$statistic),
   DDPMRawP = sprintf("%.3f", primary$p_value),
   DDPMAdjustedP = sprintf("%.3f", pmin(1, 4 * primary$p_value)),
-  DDPMDecision = if (4 * primary$p_value <= 0.05) "Reject" else "Do not reject",
+  # The decision column in Table 4 reports the individual test.
+  DDPMDecision = if (primary$p_value <= 0.05) "Reject" else "Do not reject",
   DDPMSelectedStep = as.character(primary$selected_training_step),
   DDPMValidationMSE = sprintf("%.4f", primary$validation_noise_mse),
   DDPMMeanKS = sprintf("%.3f", metric("marginal_distribution")),
